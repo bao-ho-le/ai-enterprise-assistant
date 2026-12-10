@@ -1,0 +1,3 @@
+# Corpus files are checksummed (corpus/*/manifest.json): keep exact bytes, no CRLF conversion.
+corpus/** -text
+datasets/** -text
