@@ -1,0 +1,76 @@
+{
+  "component": "performance",
+  "pricing_source": "not configured",
+  "components": {
+    "rewrite": {
+      "n_attempts": 11,
+      "n_final": 11,
+      "n_success": 11,
+      "attempt_status_counts": {
+        "success": 11
+      },
+      "final_status_counts": {
+        "success": 11
+      },
+      "error_rate_final": 0.0,
+      "latency_total_ms": {
+        "n": 11,
+        "mean": 3130.188954545454,
+        "p50": 1853.1116,
+        "p95": 7505.8264,
+        "p99": null,
+        "min": 1333.1344,
+        "max": 7556.3703
+      },
+      "stages_ms": {
+        "rewrite": {
+          "n": 11,
+          "mean": 2227.9989818181816,
+          "p50": 984.9187,
+          "p95": 6431.1651,
+          "p99": null,
+          "min": 451.6077,
+          "max": 6691.7031
+        },
+        "embedding": {
+          "n": 11,
+          "mean": 860.4524181818182,
+          "p50": 839.5105,
+          "p95": 979.8644,
+          "p99": null,
+          "min": 817.4735,
+          "max": 1066.9446
+        },
+        "retrieval": {
+          "n": 11,
+          "mean": 40.55314545454546,
+          "p50": 22.7892,
+          "p95": 120.19245,
+          "p99": null,
+          "min": 17.1502,
+          "max": 209.8354
+        }
+      },
+      "tokens": {
+        "input_total": 2851,
+        "output_total": 144,
+        "input_mean": 259.1818181818182,
+        "output_mean": 13.090909090909092
+      },
+      "estimated_cost_usd_total": null,
+      "throughput_runs": [
+        {
+          "throughput_cases_per_second": 0.19055081050354178,
+          "case_interval_ms": 5000,
+          "wall_seconds": 57.727385
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Latency excludes the pacing wait between cases (pacing happens before the timer starts).",
+    "Throughput is measured with pacing enabled unless the run used eval.rpm=0; with pacing it reflects the quota, not the system.",
+    "Embedding input tokens are estimated by the application as characters/4 (Gemini does not return usage for embeddings).",
+    "Cost is reported only when pricing.json has a price for every model used."
+  ]
+}

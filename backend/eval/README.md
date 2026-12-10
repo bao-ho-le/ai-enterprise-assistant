@@ -94,7 +94,7 @@ py -3.11 -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 $env:GEMINI_API_KEY = "<key>"                 # cho LLM-as-a-Judge và RAGAS
-$env:EVAL_JUDGE_MODEL = "gemini-2.5-flash"     # mặc định; nên khác model của ứng dụng (gemini-3.1-flash-lite)
+$env:EVAL_JUDGE_MODEL = "gemini-3.5-flash-lite" # mặc định; khác model của ứng dụng (gemini-3.1-flash-lite)
 python -m evalkit selftest                     # kiểm thử công thức chỉ số (không gọi API)
 python -m evalkit validate                     # kiểm tra dataset
 ```

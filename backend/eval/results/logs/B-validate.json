@@ -1,0 +1,49 @@
+{
+  "document_qa": {
+    "cases": 102,
+    "smoke": 16,
+    "by_category": {
+      "factual": 56,
+      "multi_evidence": 8,
+      "table_numeric": 21,
+      "multi_section": 5,
+      "unanswerable": 12
+    },
+    "errors": []
+  },
+  "intent_classification": {
+    "cases": 111,
+    "smoke": 16,
+    "by_label": {
+      "DOCUMENT_QA": 30,
+      "SUMMARY": 28,
+      "GENERAL_CHAT": 28,
+      "CONVERSATION_SUMMARY": 25
+    },
+    "errors": []
+  },
+  "question_rewriting": {
+    "cases": 32,
+    "smoke": 11,
+    "by_type": {
+      "pronoun": 14,
+      "follow_up": 6,
+      "ordinal": 3,
+      "context_dependent": 3,
+      "no_rewrite_needed": 4,
+      "language_preservation": 2
+    },
+    "errors": []
+  },
+  "content_generation": {
+    "cases": 40,
+    "smoke": 9,
+    "by_type": {
+      "EMAIL": 12,
+      "REPORT": 9,
+      "SUMMARY": 10,
+      "FORM": 9
+    },
+    "errors": []
+  }
+}

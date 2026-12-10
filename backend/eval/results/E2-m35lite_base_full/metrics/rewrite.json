@@ -1,0 +1,119 @@
+{
+  "component": "rewrite",
+  "n_cases": 3,
+  "n_scored": 0,
+  "status_counts": {
+    "rate_limited": 3
+  },
+  "retrieval_before_vs_after": {
+    "recall@1": {
+      "before": null,
+      "after": null,
+      "improved": 0,
+      "worsened": 0,
+      "unchanged": 0,
+      "sign_test_p": null
+    },
+    "recall@3": {
+      "before": null,
+      "after": null,
+      "improved": 0,
+      "worsened": 0,
+      "unchanged": 0,
+      "sign_test_p": null
+    },
+    "recall@5": {
+      "before": null,
+      "after": null,
+      "improved": 0,
+      "worsened": 0,
+      "unchanged": 0,
+      "sign_test_p": null
+    },
+    "recall@10": {
+      "before": null,
+      "after": null,
+      "improved": 0,
+      "worsened": 0,
+      "unchanged": 0,
+      "sign_test_p": null
+    },
+    "hit@1": {
+      "before": null,
+      "after": null,
+      "improved": 0,
+      "worsened": 0,
+      "unchanged": 0,
+      "sign_test_p": null
+    },
+    "hit@3": {
+      "before": null,
+      "after": null,
+      "improved": 0,
+      "worsened": 0,
+      "unchanged": 0,
+      "sign_test_p": null
+    },
+    "hit@5": {
+      "before": null,
+      "after": null,
+      "improved": 0,
+      "worsened": 0,
+      "unchanged": 0,
+      "sign_test_p": null
+    },
+    "hit@10": {
+      "before": null,
+      "after": null,
+      "improved": 0,
+      "worsened": 0,
+      "unchanged": 0,
+      "sign_test_p": null
+    },
+    "mrr@1": {
+      "before": null,
+      "after": null,
+      "improved": 0,
+      "worsened": 0,
+      "unchanged": 0,
+      "sign_test_p": null
+    },
+    "mrr@3": {
+      "before": null,
+      "after": null,
+      "improved": 0,
+      "worsened": 0,
+      "unchanged": 0,
+      "sign_test_p": null
+    },
+    "mrr@5": {
+      "before": null,
+      "after": null,
+      "improved": 0,
+      "worsened": 0,
+      "unchanged": 0,
+      "sign_test_p": null
+    },
+    "mrr@10": {
+      "before": null,
+      "after": null,
+      "improved": 0,
+      "worsened": 0,
+      "unchanged": 0,
+      "sign_test_p": null
+    }
+  },
+  "changed_rate_when_needed": null,
+  "unchanged_rate_when_self_contained": null,
+  "judge_means": null,
+  "by_type": {},
+  "judge": {
+    "model": null,
+    "calls": 0,
+    "errors": 0
+  },
+  "notes": [
+    "Primary evidence is the paired downstream retrieval change; LLM-judge scores are supplementary.",
+    "sign_test_p: two-sided sign test over cases whose metric changed."
+  ]
+}

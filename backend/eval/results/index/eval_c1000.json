@@ -1,0 +1,70 @@
+{
+  "collection" : "eval_c1000",
+  "corpus_version" : "v1",
+  "corpus_fingerprint" : "120c86e62ab5b8b135716350b72a212009b72d2bfe812c28f330a763ad2c882b",
+  "chunk_size" : 1000,
+  "overlap" : 200,
+  "embedding_model" : "gemini-embedding-001",
+  "vector_size" : 3072,
+  "points" : 138,
+  "chunks_per_document" : {
+    "report" : 86,
+    "readme" : 6,
+    "langchain4j" : 46
+  },
+  "embedding_tokens_per_minute_budget" : 25000,
+  "indexed_at" : "2026-12-10T13:14:20.751826200Z",
+  "indexing_seconds" : 123.1421875,
+  "timings_ms" : {
+    "embedding" : 13961.583,
+    "vector_upsert" : 244.4918
+  },
+  "usage" : {
+    "input_tokens" : 32442,
+    "output_tokens" : 0,
+    "calls" : 5,
+    "by_model" : {
+      "gemini-embedding-001" : {
+        "input_tokens" : 32442,
+        "output_tokens" : 0,
+        "calls" : 5
+      }
+    },
+    "calls_detail" : [ {
+      "stage" : "llm",
+      "model" : "gemini-embedding-001",
+      "input_tokens" : 7606,
+      "output_tokens" : 0,
+      "status" : "SUCCESS",
+      "error" : null
+    }, {
+      "stage" : "llm",
+      "model" : "gemini-embedding-001",
+      "input_tokens" : 7682,
+      "output_tokens" : 0,
+      "status" : "SUCCESS",
+      "error" : null
+    }, {
+      "stage" : "llm",
+      "model" : "gemini-embedding-001",
+      "input_tokens" : 7588,
+      "output_tokens" : 0,
+      "status" : "SUCCESS",
+      "error" : null
+    }, {
+      "stage" : "llm",
+      "model" : "gemini-embedding-001",
+      "input_tokens" : 7750,
+      "output_tokens" : 0,
+      "status" : "SUCCESS",
+      "error" : null
+    }, {
+      "stage" : "llm",
+      "model" : "gemini-embedding-001",
+      "input_tokens" : 1816,
+      "output_tokens" : 0,
+      "status" : "SUCCESS",
+      "error" : null
+    } ]
+  }
+}

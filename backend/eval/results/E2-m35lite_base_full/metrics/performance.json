@@ -1,0 +1,48 @@
+{
+  "component": "performance",
+  "pricing_source": "not configured",
+  "components": {
+    "rewrite": {
+      "n_attempts": 12,
+      "n_final": 3,
+      "n_success": 0,
+      "attempt_status_counts": {
+        "rate_limited": 12
+      },
+      "final_status_counts": {
+        "rate_limited": 3
+      },
+      "error_rate_final": 1.0,
+      "latency_total_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "min": null,
+        "max": null
+      },
+      "stages_ms": {},
+      "tokens": {
+        "input_total": 0,
+        "output_total": 0,
+        "input_mean": null,
+        "output_mean": null
+      },
+      "estimated_cost_usd_total": null,
+      "throughput_runs": [
+        {
+          "throughput_cases_per_second": 0.017525047955190724,
+          "case_interval_ms": 5000,
+          "wall_seconds": 171.1835544
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Latency excludes the pacing wait between cases (pacing happens before the timer starts).",
+    "Throughput is measured with pacing enabled unless the run used eval.rpm=0; with pacing it reflects the quota, not the system.",
+    "Embedding input tokens are estimated by the application as characters/4 (Gemini does not return usage for embeddings).",
+    "Cost is reported only when pricing.json has a price for every model used."
+  ]
+}

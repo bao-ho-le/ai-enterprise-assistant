@@ -1,7 +1,7 @@
 """LLM-as-a-Judge dùng Gemini qua SDK google-genai, đầu ra JSON có schema.
 
 Nguyên tắc:
-- Model chấm (EVAL_JUDGE_MODEL, mặc định gemini-2.5-flash) nên KHÁC model sinh câu trả lời của ứng dụng
+- Model chấm (EVAL_JUDGE_MODEL, mặc định gemini-3.5-flash-lite; gemini-2.5-flash không còn cấp cho tài khoản mới - lỗi 404 ngày 10/12/2026) nên KHÁC model sinh câu trả lời của ứng dụng
   (gemini-3.1-flash-lite) để giảm thiên lệch tự chấm.
 - temperature = 0, response_mime_type = application/json + response_schema để Gemini trả đúng cấu trúc.
 - Mỗi kết quả được KIỂM TRA (đủ trường, điểm nguyên trong khoảng cho phép); sai thì gọi lại 1 lần, vẫn sai
@@ -21,7 +21,7 @@ import time
 
 from . import paths
 
-DEFAULT_JUDGE_MODEL = "gemini-2.5-flash"
+DEFAULT_JUDGE_MODEL = "gemini-3.5-flash-lite"
 
 
 class JudgeError(RuntimeError):

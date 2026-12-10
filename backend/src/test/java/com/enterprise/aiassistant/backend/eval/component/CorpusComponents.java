@@ -145,13 +145,17 @@ public final class CorpusComponents {
             }
         }
 
+        // Gói Free Tier giới hạn token embedding theo phút (đã gặp: 30.000 token/phút cho gemini-embedding-001).
+        // eval.embedTpm > 0 thì chia lô nhỏ hơn và giãn cách để không vượt hạn mức; nội dung từng đoạn và
+        // embedding không đổi, chỉ đổi cách gom lô gửi đi.
+        int tpm = Integer.getInteger("eval.embedTpm", 0);
+        java.util.ArrayDeque<long[]> window = new java.util.ArrayDeque<>();
         CaseCapture capture = CaseCapture.begin();
         long start = System.nanoTime();
         try (AIUsageContext ignored = AIUsageContext.open(ConversationType.DOCUMENT_INDEXING, null, null)) {
             List<Embedding> embeddings = new ArrayList<>();
-            for (int from = 0; from < all.size(); from += EMBEDDING_BATCH_SIZE) {
-                List<TextSegment> batch = all.subList(from, Math.min(from + EMBEDDING_BATCH_SIZE, all.size()));
-                embeddings.addAll(ctx.embeddingModel().embedAll(batch).content());
+            for (List<TextSegment> batch : batches(all, tpm)) {
+                embeddings.addAll(embedWithBudget(ctx, batch, tpm, window));
             }
             ctx.embeddingStore().addAll(
                     all.stream().map(ctx.vectorStoreMapper()::pointId).toList(),
@@ -173,6 +177,7 @@ public final class CorpusComponents {
         Map<String, Integer> perDoc = new LinkedHashMap<>();
         chunks.forEach((docId, list) -> perDoc.put(docId, list.size()));
         manifest.put("chunks_per_document", perDoc);
+        manifest.put("embedding_tokens_per_minute_budget", tpm);
         manifest.put("indexed_at", Instant.now().toString());
         manifest.put("indexing_seconds", (System.nanoTime() - start) / 1e9);
         manifest.put("timings_ms", capture.timingsMs());
@@ -180,5 +185,78 @@ public final class CorpusComponents {
         EvalIo.writeJson(manifestFile, manifest);
         System.out.println("[eval] indexed " + all.size() + " chunks into " + collection);
         return manifest;
+    }
+
+    // Ước lượng bảo thủ số token Gemini của một đoạn (tiếng Việt thường ~3 ký tự/token): ký tự / 2.5.
+    private static long estimateTokens(TextSegment segment) {
+        return (long) Math.ceil(segment.text().length() / 2.5);
+    }
+
+    private static List<List<TextSegment>> batches(List<TextSegment> all, int tpm) {
+        List<List<TextSegment>> out = new ArrayList<>();
+        List<TextSegment> current = new ArrayList<>();
+        long tokens = 0;
+        long cap = tpm > 0 ? tpm / 2 : Long.MAX_VALUE;   // mỗi lô tối đa nửa hạn mức phút
+        for (TextSegment segment : all) {
+            long t = estimateTokens(segment);
+            if (!current.isEmpty() && (current.size() >= EMBEDDING_BATCH_SIZE || tokens + t > cap)) {
+                out.add(current);
+                current = new ArrayList<>();
+                tokens = 0;
+            }
+            current.add(segment);
+            tokens += t;
+        }
+        if (!current.isEmpty()) {
+            out.add(current);
+        }
+        return out;
+    }
+
+    // Chờ cho tới khi tổng token đã gửi trong 60 giây gần nhất + lô này không vượt tpm; lỗi 429 thì chờ theo
+    // gợi ý "retry in Ns" của Gemini rồi gửi lại (tối đa 5 lần).
+    private static List<Embedding> embedWithBudget(EvalContext ctx, List<TextSegment> batch, int tpm,
+                                                   java.util.ArrayDeque<long[]> window) {
+        long tokens = batch.stream().mapToLong(CorpusComponents::estimateTokens).sum();
+        for (int attempt = 1; ; attempt++) {
+            if (tpm > 0) {
+                while (true) {
+                    long now = System.currentTimeMillis();
+                    while (!window.isEmpty() && now - window.peekFirst()[0] > 60_000) {
+                        window.pollFirst();
+                    }
+                    long used = window.stream().mapToLong(w -> w[1]).sum();
+                    if (used + tokens <= tpm || window.isEmpty()) {
+                        break;
+                    }
+                    sleep(60_000 - (now - window.peekFirst()[0]) + 500);
+                }
+                window.addLast(new long[]{System.currentTimeMillis(), tokens});
+            }
+            try {
+                return ctx.embeddingModel().embedAll(batch).content();
+            } catch (RuntimeException e) {
+                String message = String.valueOf(e.getMessage());
+                long wait = com.enterprise.aiassistant.backend.eval.support.ErrorClassifier.suggestedRetryMillis(message);
+                boolean rateLimited = "rate_limited".equals(
+                        com.enterprise.aiassistant.backend.eval.support.ErrorClassifier.classify(message))
+                        || e.getClass().getSimpleName().contains("RateLimit");
+                if (!rateLimited || attempt >= 5) {
+                    throw e;
+                }
+                System.out.printf("[eval] embedding batch of %d segments rate-limited, waiting %d ms (attempt %d)%n",
+                        batch.size(), wait > 0 ? wait : 60_000, attempt);
+                sleep(wait > 0 ? wait : 60_000);
+            }
+        }
+    }
+
+    private static void sleep(long millis) {
+        try {
+            Thread.sleep(Math.max(0, millis));
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException(e);
+        }
     }
 }

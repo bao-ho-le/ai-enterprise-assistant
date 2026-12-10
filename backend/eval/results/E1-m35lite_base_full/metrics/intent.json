@@ -1,0 +1,85 @@
+{
+  "component": "intent",
+  "n_cases": 111,
+  "n_scored": 111,
+  "status_counts": {
+    "success": 111
+  },
+  "accuracy": 1.0,
+  "macro_precision": 1.0,
+  "macro_recall": 1.0,
+  "macro_f1": 1.0,
+  "per_class": {
+    "DOCUMENT_QA": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 30
+    },
+    "SUMMARY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 28
+    },
+    "GENERAL_CHAT": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 28
+    },
+    "CONVERSATION_SUMMARY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 25
+    }
+  },
+  "by_difficulty": {
+    "ambiguous": {
+      "n": 4,
+      "accuracy": 1.0
+    },
+    "clear": {
+      "n": 90,
+      "accuracy": 1.0
+    },
+    "confusable": {
+      "n": 17,
+      "accuracy": 1.0
+    }
+  },
+  "labels": [
+    "DOCUMENT_QA",
+    "SUMMARY",
+    "GENERAL_CHAT",
+    "CONVERSATION_SUMMARY"
+  ],
+  "confusion_matrix": [
+    [
+      30,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      28,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      28,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      25
+    ]
+  ],
+  "note": "Cases whose Gemini call failed are excluded from the metrics (the application would fall back to GENERAL_CHAT); they are counted in status_counts."
+}

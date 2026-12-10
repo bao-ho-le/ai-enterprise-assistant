@@ -1,0 +1,103 @@
+{
+  "component": "performance",
+  "pricing_source": "not configured",
+  "components": {
+    "pipeline": {
+      "n_attempts": 16,
+      "n_final": 16,
+      "n_success": 16,
+      "attempt_status_counts": {
+        "success": 16
+      },
+      "final_status_counts": {
+        "success": 16
+      },
+      "error_rate_final": 0.0,
+      "latency_total_ms": {
+        "n": 16,
+        "mean": 12861.178681250001,
+        "p50": 8899.118699999999,
+        "p95": 37269.738075,
+        "p99": null,
+        "min": 910.3727,
+        "max": 60984.3741
+      },
+      "stages_ms": {
+        "intent": {
+          "n": 16,
+          "mean": 2751.22405625,
+          "p50": 1229.5237000000002,
+          "p95": 6728.159775,
+          "p99": null,
+          "min": 817.2786,
+          "max": 7577.3964
+        },
+        "rewrite": {
+          "n": 14,
+          "mean": 4856.8784,
+          "p50": 2771.74205,
+          "p95": 14247.963044999993,
+          "p99": null,
+          "min": 844.9359,
+          "max": 26527.6426
+        },
+        "embedding": {
+          "n": 14,
+          "mean": 473.61938571428567,
+          "p50": 433.77195,
+          "p95": 650.6345200000001,
+          "p99": null,
+          "min": 396.4778,
+          "max": 659.7314
+        },
+        "retrieval": {
+          "n": 14,
+          "mean": 23.251957142857144,
+          "p50": 10.41535,
+          "p95": 75.48872999999995,
+          "p99": null,
+          "min": 8.4007,
+          "max": 177.5282
+        },
+        "generation": {
+          "n": 14,
+          "mean": 6193.765864285714,
+          "p50": 1796.1062000000002,
+          "p95": 22618.753499999984,
+          "p99": null,
+          "min": 779.1873,
+          "max": 52523.1852
+        },
+        "context_processing_other": {
+          "n": 14,
+          "mean": 1.880842857143031,
+          "p50": 1.3780499999998028,
+          "p95": 4.037535000001103,
+          "p99": null,
+          "min": 1.0516000000000076,
+          "max": 8.102700000003097
+        }
+      },
+      "tokens": {
+        "input_total": 27867,
+        "output_total": 856,
+        "input_mean": 1741.6875,
+        "output_mean": 53.5
+      },
+      "estimated_cost_usd_total": null,
+      "throughput_runs": [
+        {
+          "throughput_cases_per_second": 0.05424203670413187,
+          "case_interval_ms": 15000,
+          "wall_seconds": 294.9741745
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Latency excludes the pacing wait between cases (pacing happens before the timer starts).",
+    "Throughput is measured with pacing enabled unless the run used eval.rpm=0; with pacing it reflects the quota, not the system.",
+    "Embedding input tokens are estimated by the application as characters/4 (Gemini does not return usage for embeddings).",
+    "Cost is reported only when pricing.json has a price for every model used."
+  ]
+}

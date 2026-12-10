@@ -1,0 +1,67 @@
+{
+  "component": "performance",
+  "pricing_source": "not configured",
+  "components": {
+    "retrieval": {
+      "n_attempts": 102,
+      "n_final": 102,
+      "n_success": 102,
+      "attempt_status_counts": {
+        "success": 102
+      },
+      "final_status_counts": {
+        "success": 102
+      },
+      "error_rate_final": 0.0,
+      "latency_total_ms": {
+        "n": 102,
+        "mean": 450.0101803921567,
+        "p50": 434.3893,
+        "p95": 479.46563000000003,
+        "p99": 1036.0988399999974,
+        "min": 389.1733,
+        "max": 1388.1494
+      },
+      "stages_ms": {
+        "embedding": {
+          "n": 102,
+          "mean": 434.7309666666667,
+          "p50": 420.8858,
+          "p95": 468.601405,
+          "p99": 1016.3293559999972,
+          "min": 380.367,
+          "max": 1033.5013
+        },
+        "retrieval": {
+          "n": 102,
+          "mean": 14.945482352941168,
+          "p50": 10.0449,
+          "p95": 21.61746,
+          "p99": 27.29506199999998,
+          "min": 7.0125,
+          "max": 356.5901
+        }
+      },
+      "tokens": {
+        "input_total": 1555,
+        "output_total": 0,
+        "input_mean": 15.245098039215685,
+        "output_mean": 0.0
+      },
+      "estimated_cost_usd_total": null,
+      "throughput_runs": [
+        {
+          "throughput_cases_per_second": 2.2155929364603395,
+          "case_interval_ms": 0,
+          "wall_seconds": 46.0373376
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Latency excludes the pacing wait between cases (pacing happens before the timer starts).",
+    "Throughput is measured with pacing enabled unless the run used eval.rpm=0; with pacing it reflects the quota, not the system.",
+    "Embedding input tokens are estimated by the application as characters/4 (Gemini does not return usage for embeddings).",
+    "Cost is reported only when pricing.json has a price for every model used."
+  ]
+}

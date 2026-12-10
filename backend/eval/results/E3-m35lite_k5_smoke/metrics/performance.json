@@ -1,0 +1,85 @@
+{
+  "component": "performance",
+  "pricing_source": "not configured",
+  "components": {
+    "qa": {
+      "n_attempts": 16,
+      "n_final": 16,
+      "n_success": 16,
+      "attempt_status_counts": {
+        "success": 16
+      },
+      "final_status_counts": {
+        "success": 16
+      },
+      "error_rate_final": 0.0,
+      "latency_total_ms": {
+        "n": 16,
+        "mean": 3991.5466499999993,
+        "p50": 3045.9107000000004,
+        "p95": 8073.7725,
+        "p99": null,
+        "min": 1036.6263,
+        "max": 8456.5464
+      },
+      "stages_ms": {
+        "embedding": {
+          "n": 16,
+          "mean": 454.14639374999985,
+          "p50": 431.22995000000003,
+          "p95": 555.198075,
+          "p99": null,
+          "min": 400.1118,
+          "max": 811.5693
+        },
+        "retrieval": {
+          "n": 16,
+          "mean": 23.912775,
+          "p50": 9.96495,
+          "p95": 68.117075,
+          "p99": null,
+          "min": 8.0266,
+          "max": 228.6272
+        },
+        "generation": {
+          "n": 16,
+          "mean": 3509.50165625,
+          "p50": 2597.4949500000002,
+          "p95": 7600.19505,
+          "p99": null,
+          "min": 588.0605,
+          "max": 7973.1465
+        },
+        "context_processing_other": {
+          "n": 16,
+          "mean": 3.6902625000001024,
+          "p50": 1.6218500000009044,
+          "p95": 10.160399999999925,
+          "p99": null,
+          "min": 1.0979999999999563,
+          "max": 34.72380000000021
+        }
+      },
+      "tokens": {
+        "input_total": 23018,
+        "output_total": 447,
+        "input_mean": 1438.625,
+        "output_mean": 27.9375
+      },
+      "estimated_cost_usd_total": null,
+      "throughput_runs": [
+        {
+          "throughput_cases_per_second": 0.17397672236253794,
+          "case_interval_ms": 5000,
+          "wall_seconds": 91.9663262
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Latency excludes the pacing wait between cases (pacing happens before the timer starts).",
+    "Throughput is measured with pacing enabled unless the run used eval.rpm=0; with pacing it reflects the quota, not the system.",
+    "Embedding input tokens are estimated by the application as characters/4 (Gemini does not return usage for embeddings).",
+    "Cost is reported only when pricing.json has a price for every model used."
+  ]
+}

@@ -351,6 +351,8 @@
 				<eval.minIntervalMs></eval.minIntervalMs>
 				<eval.rpm></eval.rpm>
 				<eval.maxRetries></eval.maxRetries>
+				<eval.embedTpm></eval.embedTpm>
+				<eval.chatModel></eval.chatModel>
 			</properties>
 			<build>
 				<plugins>
@@ -384,6 +386,8 @@
 								<eval.minIntervalMs>${eval.minIntervalMs}</eval.minIntervalMs>
 								<eval.rpm>${eval.rpm}</eval.rpm>
 								<eval.maxRetries>${eval.maxRetries}</eval.maxRetries>
+								<eval.embedTpm>${eval.embedTpm}</eval.embedTpm>
+								<eval.chatModel>${eval.chatModel}</eval.chatModel>
 							</systemPropertyVariables>
 						</configuration>
 					</plugin>

@@ -70,7 +70,11 @@ def aggregate(rows: list[dict], group_keys=("k", "threshold")) -> list[dict]:
     for row in rows:
         groups.setdefault(tuple(row[g] for g in group_keys), []).append(row)
     out = []
-    for key, members in sorted(groups.items(), key=lambda item: tuple(str(x) for x in item[0])):
+    # Sắp số theo giá trị số (K = 1, 3, 5, 10), chuỗi ("none", tên nhóm) theo thứ tự chữ.
+    def order(value):
+        return (0, value, "") if isinstance(value, (int, float)) else (1, 0, str(value))
+
+    for key, members in sorted(groups.items(), key=lambda item: tuple(order(x) for x in item[0])):
         agg = dict(zip(group_keys, key))
         agg["n"] = len(members)
         for metric in ("hit", "recall", "precision", "mrr", "ndcg", "empty"):

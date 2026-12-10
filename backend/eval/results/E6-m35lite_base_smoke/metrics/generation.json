@@ -1,0 +1,48 @@
+{
+  "component": "generation",
+  "n_cases": 9,
+  "n_scored": 9,
+  "status_counts": {
+    "success": 9
+  },
+  "overall": null,
+  "constraint_pass_rate": 0.7777777777777778,
+  "constraint_pass_by_type": {
+    "language": 0.8571428571428571,
+    "no_markdown": 1.0,
+    "must_mention": 0.42857142857142855,
+    "numbered_sections": 0.5
+  },
+  "by_type": {
+    "EMAIL": {
+      "n": 3,
+      "constraint_pass_rate": 0.6666666666666666,
+      "overall": null,
+      "criteria": {}
+    },
+    "REPORT": {
+      "n": 2,
+      "constraint_pass_rate": 0.75,
+      "overall": null,
+      "criteria": {}
+    },
+    "SUMMARY": {
+      "n": 2,
+      "constraint_pass_rate": 0.75,
+      "overall": null,
+      "criteria": {}
+    },
+    "FORM": {
+      "n": 2,
+      "constraint_pass_rate": 1.0,
+      "overall": null,
+      "criteria": {}
+    }
+  },
+  "judge": {
+    "model": null,
+    "calls": 0,
+    "prompt_version": "gen-rubric-v1",
+    "errors": 0
+  }
+}

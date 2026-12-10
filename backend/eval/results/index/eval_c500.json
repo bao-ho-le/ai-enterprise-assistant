@@ -1,0 +1,112 @@
+{
+  "collection" : "eval_c500",
+  "corpus_version" : "v1",
+  "corpus_fingerprint" : "120c86e62ab5b8b135716350b72a212009b72d2bfe812c28f330a763ad2c882b",
+  "chunk_size" : 500,
+  "overlap" : 200,
+  "embedding_model" : "gemini-embedding-001",
+  "vector_size" : 3072,
+  "points" : 337,
+  "chunks_per_document" : {
+    "report" : 200,
+    "readme" : 16,
+    "langchain4j" : 121
+  },
+  "embedding_tokens_per_minute_budget" : 25000,
+  "indexed_at" : "2026-12-10T14:28:16.125165300Z",
+  "indexing_seconds" : 304.4512142,
+  "timings_ms" : {
+    "embedding" : 39109.4606,
+    "vector_upsert" : 299.486
+  },
+  "usage" : {
+    "input_tokens" : 39475,
+    "output_tokens" : 0,
+    "calls" : 11,
+    "by_model" : {
+      "gemini-embedding-001" : {
+        "input_tokens" : 39475,
+        "output_tokens" : 0,
+        "calls" : 11
+      }
+    },
+    "calls_detail" : [ {
+      "stage" : "llm",
+      "model" : "gemini-embedding-001",
+      "input_tokens" : null,
+      "output_tokens" : 0,
+      "status" : "FAILED",
+      "error" : "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/embed_content_free_tier_requests, limit: 100, model: gemini-embedding-1.0, description: Embed content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 45.673587539s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Embed content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/embed_content_free_tier_requests\",\n            \"quotaId\": \"EmbedContentRequestsPerMinutePerUserPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-embedding-1.0\"\n            },\n            \"quotaValue\": \"100\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"45s\"\n      }\n    ]\n  }\n}\n"
+    }, {
+      "stage" : "llm",
+      "model" : "gemini-embedding-001",
+      "input_tokens" : 7673,
+      "output_tokens" : 0,
+      "status" : "SUCCESS",
+      "error" : null
+    }, {
+      "stage" : "llm",
+      "model" : "gemini-embedding-001",
+      "input_tokens" : null,
+      "output_tokens" : 0,
+      "status" : "FAILED",
+      "error" : "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/embed_content_free_tier_requests, limit: 100, model: gemini-embedding-1.0, description: Embed content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 45.592562464s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Embed content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/embed_content_free_tier_requests\",\n            \"quotaId\": \"EmbedContentRequestsPerMinutePerUserPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-embedding-1.0\"\n            },\n            \"quotaValue\": \"100\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"45s\"\n      }\n    ]\n  }\n}\n"
+    }, {
+      "stage" : "llm",
+      "model" : "gemini-embedding-001",
+      "input_tokens" : 7698,
+      "output_tokens" : 0,
+      "status" : "SUCCESS",
+      "error" : null
+    }, {
+      "stage" : "llm",
+      "model" : "gemini-embedding-001",
+      "input_tokens" : null,
+      "output_tokens" : 0,
+      "status" : "FAILED",
+      "error" : "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/embed_content_free_tier_requests, limit: 100, model: gemini-embedding-1.0, description: Embed content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 45.46778064s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Embed content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/embed_content_free_tier_requests\",\n            \"quotaId\": \"EmbedContentRequestsPerMinutePerUserPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-embedding-1.0\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"100\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"45s\"\n      }\n    ]\n  }\n}\n"
+    }, {
+      "stage" : "llm",
+      "model" : "gemini-embedding-001",
+      "input_tokens" : 7700,
+      "output_tokens" : 0,
+      "status" : "SUCCESS",
+      "error" : null
+    }, {
+      "stage" : "llm",
+      "model" : "gemini-embedding-001",
+      "input_tokens" : null,
+      "output_tokens" : 0,
+      "status" : "FAILED",
+      "error" : "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/embed_content_free_tier_requests, limit: 100, model: gemini-embedding-1.0, description: Embed content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 44.756363762s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Embed content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/embed_content_free_tier_requests\",\n            \"quotaId\": \"EmbedContentRequestsPerMinutePerUserPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-embedding-1.0\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"100\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"44s\"\n      }\n    ]\n  }\n}\n"
+    }, {
+      "stage" : "llm",
+      "model" : "gemini-embedding-001",
+      "input_tokens" : 7713,
+      "output_tokens" : 0,
+      "status" : "SUCCESS",
+      "error" : null
+    }, {
+      "stage" : "llm",
+      "model" : "gemini-embedding-001",
+      "input_tokens" : null,
+      "output_tokens" : 0,
+      "status" : "FAILED",
+      "error" : "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/embed_content_free_tier_requests, limit: 100, model: gemini-embedding-1.0, description: Embed content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 44.373762426s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Embed content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/embed_content_free_tier_requests\",\n            \"quotaId\": \"EmbedContentRequestsPerMinutePerUserPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-embedding-1.0\"\n            },\n            \"quotaValue\": \"100\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"44s\"\n      }\n    ]\n  }\n}\n"
+    }, {
+      "stage" : "llm",
+      "model" : "gemini-embedding-001",
+      "input_tokens" : 7750,
+      "output_tokens" : 0,
+      "status" : "SUCCESS",
+      "error" : null
+    }, {
+      "stage" : "llm",
+      "model" : "gemini-embedding-001",
+      "input_tokens" : 941,
+      "output_tokens" : 0,
+      "status" : "SUCCESS",
+      "error" : null
+    } ]
+  }
+}

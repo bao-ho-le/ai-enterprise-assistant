@@ -15,8 +15,10 @@ def definitions() -> dict:
     return {k: v for k, v in data.items() if not k.startswith("_")}
 
 
-def run_name(experiment: str, variant: str, mode: str) -> str:
-    return f"{experiment}_{variant}_{mode}"
+def run_name(experiment: str, variant: str, mode: str, tag: str | None = None) -> str:
+    # tag (vd "m35lite") phân biệt các lượt chạy bằng model chat khác model của ứng dụng.
+    prefix = f"{experiment}-{tag}" if tag else experiment
+    return f"{prefix}_{variant}_{mode}"
 
 
 def variants(experiment: str, with_qa: bool = False) -> list[dict]:
@@ -56,11 +58,19 @@ def java_command(components: list[str], props: dict, experiment_id: str, mode: s
 
 
 def run(experiment: str, mode: str = "smoke", with_qa: bool = False, rpm: int | None = None,
-        limit: int | None = None, dry_run: bool = False) -> list[str]:
+        limit: int | None = None, dry_run: bool = False, tag: str | None = None,
+        only: list[str] | None = None) -> list[str]:
     names = []
     for variant in variants(experiment, with_qa):
-        name = run_name(experiment, variant["name"], mode)
+        if only and variant["name"] not in only:
+            continue
+        name = run_name(experiment, variant["name"], mode, tag)
         extra = {}
+        # Model chat đánh giá (ghi đè model của ứng dụng chỉ trong lượt đánh giá) và hạn mức token embedding.
+        if os.environ.get("EVAL_CHAT_MODEL"):
+            extra["eval.chatModel"] = os.environ["EVAL_CHAT_MODEL"]
+        if os.environ.get("EVAL_EMBED_TPM"):
+            extra["eval.embedTpm"] = os.environ["EVAL_EMBED_TPM"]
         if rpm is not None and "eval.rpm" not in variant["props"]:
             extra["eval.rpm"] = rpm
         if limit:
@@ -75,10 +85,10 @@ def run(experiment: str, mode: str = "smoke", with_qa: bool = False, rpm: int | 
     return names
 
 
-def run_dirs(experiment: str, mode: str, with_qa: bool = True) -> list[Path]:
+def run_dirs(experiment: str, mode: str, with_qa: bool = True, tag: str | None = None) -> list[Path]:
     out = []
     for variant in variants(experiment, with_qa):
-        directory = paths.experiment_dir(run_name(experiment, variant["name"], mode))
+        directory = paths.experiment_dir(run_name(experiment, variant["name"], mode, tag))
         if directory.exists():
             out.append(directory)
     return out

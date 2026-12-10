@@ -50,6 +50,8 @@ def main(argv=None) -> int:
     run.add_argument("--limit", type=int, default=None)
     run.add_argument("--dry-run", action="store_true")
     run.add_argument("--score", action="store_true", help="score the runs right after they finish")
+    run.add_argument("--tag", default=None, help="run-name tag, e.g. the evaluation chat model")
+    run.add_argument("--only", nargs="*", default=None, help="only these variant names")
 
     score = sub.add_parser("score", help="compute metrics for one or more run directories")
     score.add_argument("runs", nargs="+")
@@ -61,6 +63,7 @@ def main(argv=None) -> int:
     score_exp.add_argument("--mode", choices=["smoke", "full"], default="smoke")
     score_exp.add_argument("--no-judge", action="store_true")
     score_exp.add_argument("--no-ragas", action="store_true")
+    score_exp.add_argument("--tag", default=None)
 
     report = sub.add_parser("report", help="build aggregate CSV, charts and the HTML report")
     report.add_argument("--runs", nargs="*", help="run directory names (default: all runs of --mode)")
@@ -90,7 +93,8 @@ def main(argv=None) -> int:
         print(json.dumps(report_data, ensure_ascii=False, indent=2))
         return 1 if any(v["errors"] for v in report_data.values()) else 0
     if args.command == "run":
-        names = experiments.run(args.experiment, args.mode, args.with_qa, args.rpm, args.limit, args.dry_run)
+        names = experiments.run(args.experiment, args.mode, args.with_qa, args.rpm, args.limit, args.dry_run,
+                                args.tag, args.only)
         if args.score and not args.dry_run:
             for name in names:
                 _score(paths.experiment_dir(name), True, True)
@@ -100,7 +104,7 @@ def main(argv=None) -> int:
             _score(paths.experiment_dir(name) if not Path(name).is_dir() else Path(name), not args.no_judge, not args.no_ragas)
         return 0
     if args.command == "score-exp":
-        for directory in experiments.run_dirs(args.experiment, args.mode):
+        for directory in experiments.run_dirs(args.experiment, args.mode, tag=args.tag):
             _score(directory, not args.no_judge, not args.no_ragas)
         return 0
     if args.command == "report":

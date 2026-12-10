@@ -85,7 +85,7 @@ public final class CaseRunner {
         List<ObjectNode> todo = selected.stream().filter(c -> !done.contains(c.path("id").asText())).toList();
         int skipped = selected.size() - todo.size();
         long interval = Math.max(settings.minIntervalMs(),
-                settings.rpm() > 0 ? (long) Math.ceil(60_000.0 / settings.rpm() * Math.max(1, llmCallsPerCase)) : 0);
+                settings.rpm() > 0 && llmCallsPerCase > 0 ? (long) Math.ceil(60_000.0 / settings.rpm() * llmCallsPerCase) : 0);
         System.out.printf("[eval] %s: %d selected, %d already completed (skipped), %d to run, %d ms between cases -> %s%n",
                 component, selected.size(), skipped, todo.size(), interval, outFile);
 

@@ -1,0 +1,66 @@
+{
+  "component": "qa",
+  "n_cases": 16,
+  "n_scored": 16,
+  "status_counts": {
+    "success": 16
+  },
+  "top_k": 5,
+  "score_threshold": 0.65,
+  "collection": "eval_c1000",
+  "chunk_size": 1000,
+  "answerable": {
+    "n": 13,
+    "source_hit_rate": 0.9230769230769231,
+    "source_recall": 0.9230769230769231,
+    "false_abstention_rate": 0.07692307692307693,
+    "judge_correct_rate": null,
+    "unsupported_claim_rate": null,
+    "ragas_faithfulness": null,
+    "ragas_answer_relevancy": null,
+    "ragas_llm_context_precision_with_reference": null,
+    "ragas_context_recall": null,
+    "ragas_answer_correctness": null
+  },
+  "unanswerable": {
+    "n": 3,
+    "abstention_rate": 1.0,
+    "hallucination_rate": 0.0
+  },
+  "by_category": {
+    "factual": {
+      "n": 6,
+      "judge_correct_rate": null,
+      "faithfulness": null,
+      "answer_correctness": null
+    },
+    "table_numeric": {
+      "n": 6,
+      "judge_correct_rate": null,
+      "faithfulness": null,
+      "answer_correctness": null
+    },
+    "multi_section": {
+      "n": 1,
+      "judge_correct_rate": null,
+      "faithfulness": null,
+      "answer_correctness": null
+    },
+    "unanswerable": {
+      "n": 3,
+      "judge_correct_rate": null,
+      "faithfulness": null,
+      "answer_correctness": null
+    }
+  },
+  "judge": {
+    "model": null,
+    "calls": 0,
+    "cache_hits": 0,
+    "errors": 0
+  },
+  "notes": [
+    "Faithfulness measures support by the retrieved context, not factual truth; read it together with answer_correctness / judge_correct_rate.",
+    "abstained_final uses the LLM judge when available, otherwise the keyword heuristic."
+  ]
+}

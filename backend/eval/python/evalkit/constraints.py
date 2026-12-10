@@ -58,7 +58,8 @@ def check_all(constraints: list[dict], text: str) -> list[dict]:
 # Cụm từ cho thấy câu trả lời từ chối vì thiếu thông tin — chỉ dùng làm tín hiệu phụ, judge là chính.
 _ABSTAIN = [
     "không đủ thông tin", "không có thông tin", "không tìm thấy", "không đề cập", "không nêu", "không được đề cập",
-    "chưa có thông tin", "không chứa thông tin", "không có dữ liệu", "tài liệu không", "đoạn trích không",
+    "chưa có thông tin", "không chứa thông tin", "không chứa đủ", "không có đủ", "không có dữ liệu",
+    "tài liệu không", "đoạn trích không",
     "not contain", "does not mention", "do not mention", "doesn't mention", "no information", "not provided",
     "insufficient", "not enough information", "cannot find", "can't find", "not specified", "not available",
 ]

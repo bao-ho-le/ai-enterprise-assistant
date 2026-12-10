@@ -1,0 +1,58 @@
+{
+  "component": "performance",
+  "pricing_source": "not configured",
+  "components": {
+    "intent": {
+      "n_attempts": 16,
+      "n_final": 16,
+      "n_success": 16,
+      "attempt_status_counts": {
+        "success": 16
+      },
+      "final_status_counts": {
+        "success": 16
+      },
+      "error_rate_final": 0.0,
+      "latency_total_ms": {
+        "n": 16,
+        "mean": 2755.6930375,
+        "p50": 1692.5946,
+        "p95": 7044.2006,
+        "p99": null,
+        "min": 819.6417,
+        "max": 7239.5003
+      },
+      "stages_ms": {
+        "intent": {
+          "n": 16,
+          "mean": 2751.7405875,
+          "p50": 1691.0650500000002,
+          "p95": 7042.96705,
+          "p99": null,
+          "min": 817.7792,
+          "max": 7238.0176
+        }
+      },
+      "tokens": {
+        "input_total": 4447,
+        "output_total": 183,
+        "input_mean": 277.9375,
+        "output_mean": 11.4375
+      },
+      "estimated_cost_usd_total": null,
+      "throughput_runs": [
+        {
+          "throughput_cases_per_second": 0.19370253588725672,
+          "case_interval_ms": 5000,
+          "wall_seconds": 82.6008804
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Latency excludes the pacing wait between cases (pacing happens before the timer starts).",
+    "Throughput is measured with pacing enabled unless the run used eval.rpm=0; with pacing it reflects the quota, not the system.",
+    "Embedding input tokens are estimated by the application as characters/4 (Gemini does not return usage for embeddings).",
+    "Cost is reported only when pricing.json has a price for every model used."
+  ]
+}

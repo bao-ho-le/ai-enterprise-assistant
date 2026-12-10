@@ -1,0 +1,140 @@
+{
+  "component": "rewrite",
+  "n_cases": 11,
+  "n_scored": 11,
+  "status_counts": {
+    "success": 11
+  },
+  "retrieval_before_vs_after": {
+    "recall@1": {
+      "before": 0.6363636363636364,
+      "after": 0.9090909090909091,
+      "improved": 3,
+      "worsened": 0,
+      "unchanged": 8,
+      "sign_test_p": 0.25
+    },
+    "recall@3": {
+      "before": 0.8181818181818182,
+      "after": 1.0,
+      "improved": 2,
+      "worsened": 0,
+      "unchanged": 9,
+      "sign_test_p": 0.5
+    },
+    "recall@5": {
+      "before": 0.8181818181818182,
+      "after": 1.0,
+      "improved": 2,
+      "worsened": 0,
+      "unchanged": 9,
+      "sign_test_p": 0.5
+    },
+    "recall@10": {
+      "before": 0.8181818181818182,
+      "after": 1.0,
+      "improved": 2,
+      "worsened": 0,
+      "unchanged": 9,
+      "sign_test_p": 0.5
+    },
+    "hit@1": {
+      "before": 0.6363636363636364,
+      "after": 0.9090909090909091,
+      "improved": 3,
+      "worsened": 0,
+      "unchanged": 8,
+      "sign_test_p": 0.25
+    },
+    "hit@3": {
+      "before": 0.8181818181818182,
+      "after": 1.0,
+      "improved": 2,
+      "worsened": 0,
+      "unchanged": 9,
+      "sign_test_p": 0.5
+    },
+    "hit@5": {
+      "before": 0.8181818181818182,
+      "after": 1.0,
+      "improved": 2,
+      "worsened": 0,
+      "unchanged": 9,
+      "sign_test_p": 0.5
+    },
+    "hit@10": {
+      "before": 0.8181818181818182,
+      "after": 1.0,
+      "improved": 2,
+      "worsened": 0,
+      "unchanged": 9,
+      "sign_test_p": 0.5
+    },
+    "mrr@1": {
+      "before": 0.6363636363636364,
+      "after": 0.9090909090909091,
+      "improved": 3,
+      "worsened": 0,
+      "unchanged": 8,
+      "sign_test_p": 0.25
+    },
+    "mrr@3": {
+      "before": 0.712121212121212,
+      "after": 0.9545454545454546,
+      "improved": 4,
+      "worsened": 0,
+      "unchanged": 7,
+      "sign_test_p": 0.125
+    },
+    "mrr@5": {
+      "before": 0.712121212121212,
+      "after": 0.9545454545454546,
+      "improved": 4,
+      "worsened": 0,
+      "unchanged": 7,
+      "sign_test_p": 0.125
+    },
+    "mrr@10": {
+      "before": 0.712121212121212,
+      "after": 0.9545454545454546,
+      "improved": 4,
+      "worsened": 0,
+      "unchanged": 7,
+      "sign_test_p": 0.125
+    }
+  },
+  "changed_rate_when_needed": 1.0,
+  "unchanged_rate_when_self_contained": 1.0,
+  "judge_means": null,
+  "by_type": {
+    "pronoun": {
+      "n": 5,
+      "recall@5_before": 1.0,
+      "recall@5_after": 1.0
+    },
+    "follow_up": {
+      "n": 3,
+      "recall@5_before": 0.3333333333333333,
+      "recall@5_after": 1.0
+    },
+    "ordinal": {
+      "n": 1,
+      "recall@5_before": 1.0,
+      "recall@5_after": 1.0
+    },
+    "no_rewrite_needed": {
+      "n": 2,
+      "recall@5_before": 1.0,
+      "recall@5_after": 1.0
+    }
+  },
+  "judge": {
+    "model": null,
+    "calls": 0,
+    "errors": 0
+  },
+  "notes": [
+    "Primary evidence is the paired downstream retrieval change; LLM-judge scores are supplementary.",
+    "sign_test_p: two-sided sign test over cases whose metric changed."
+  ]
+}

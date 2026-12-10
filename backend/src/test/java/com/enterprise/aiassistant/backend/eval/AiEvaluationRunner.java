@@ -73,6 +73,11 @@ class AiEvaluationRunner {
         if (EvalSettings.prop("eval.threshold") != null) {
             registry.add("qdrant.score-threshold", () -> EvalSettings.prop("eval.threshold"));
         }
+        // Model chat dùng cho lượt đánh giá (mặc định: model của ứng dụng). Chỉ ghi đè trong context đánh giá,
+        // không đổi application.properties; metadata ghi rõ cả model của ứng dụng lẫn model thực sự được dùng.
+        if (EvalSettings.prop("eval.chatModel") != null) {
+            registry.add("gemini.llm-model.model-name", () -> EvalSettings.prop("eval.chatModel"));
+        }
         if (EvalSettings.prop("eval.topK") != null) {
             registry.add("ai.document-qa.top-k", () -> EvalSettings.prop("eval.topK"));
         }
@@ -185,6 +190,8 @@ class AiEvaluationRunner {
         meta.put("git", gitInfo(settings.evalRoot()));
         Map<String, Object> models = new LinkedHashMap<>();
         models.put("chat_model", ctx.chatModelName());
+        models.put("application_chat_model", applicationChatModel());
+        models.put("chat_model_overridden_for_evaluation", EvalSettings.prop("eval.chatModel") != null);
         models.put("chat_temperature", environment.getProperty("gemini.llm-model.temperature"));
         models.put("embedding_model", embeddingHelper.getModelName());
         meta.put("models", models);
@@ -202,6 +209,19 @@ class AiEvaluationRunner {
         meta.put("settings", settings.asMap());
         meta.put("java_version", System.getProperty("java.version"));
         return meta;
+    }
+
+    // Model chat cấu hình trong application.properties (trước khi bị eval.chatModel ghi đè).
+    private String applicationChatModel() {
+        for (var source : ((org.springframework.core.env.ConfigurableEnvironment) environment).getPropertySources()) {
+            if (source.getName().contains("application.properties")) {
+                Object value = source.getProperty("gemini.llm-model.model-name");
+                if (value != null) {
+                    return environment.resolvePlaceholders(String.valueOf(value));
+                }
+            }
+        }
+        return null;
     }
 
     // "Phiên bản prompt" = SHA-256 (12 ký tự đầu) của từng file prompt đang dùng.
