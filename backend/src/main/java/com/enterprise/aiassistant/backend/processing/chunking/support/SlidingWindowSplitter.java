@@ -8,7 +8,10 @@ import java.util.List;
 @Component
 public class SlidingWindowSplitter {
 
-    public static final int CHUNK_SIZE = 1000;
+    // Mặc định 1000 ký tự. Module đánh giá (backend/eval) đặt system property chunking.chunk-size
+    // để so sánh kích thước chunk; ứng dụng bình thường không đặt nên vẫn là 1000. Cố ý không phải
+    // hằng số compile-time để các class import static đọc giá trị lúc chạy thay vì bị inline 1000.
+    public static final int CHUNK_SIZE = Integer.getInteger("chunking.chunk-size", 1000);
 
     public static final int OVERLAP_SIZE = 200;
 

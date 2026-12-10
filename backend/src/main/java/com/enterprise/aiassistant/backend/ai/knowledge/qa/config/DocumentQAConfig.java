@@ -14,6 +14,7 @@ import dev.langchain4j.rag.content.retriever.EmbeddingStoreContentRetriever;
 import dev.langchain4j.rag.query.Query;
 import dev.langchain4j.service.AiServices;
 import dev.langchain4j.store.embedding.EmbeddingStore;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -30,8 +31,10 @@ public class DocumentQAConfig {
     public static final String QUESTION = "question";
     public static final String DOCUMENT_VERSION_IDS = "documentVersionIds";
 
-    // Chỉ lấy tối đa 5 chunks có độ liên quan cao nhất trong các tài liệu đính kèm.
-    private static final int CHAT_TOP_K = 5;
+    // Chỉ lấy tối đa topK (mặc định 5) chunks có độ liên quan cao nhất trong các tài liệu đính kèm.
+    // Đọc từ property ai.document-qa.top-k để module đánh giá (backend/eval) so sánh được Top-K;
+    // không khai báo property thì giữ nguyên 5 như trước.
+    private static final int DEFAULT_CHAT_TOP_K = 5;
 
     @Bean
     public DocumentQAAssistant documentQAAssistant(
@@ -39,7 +42,8 @@ public class DocumentQAConfig {
             EmbeddingModel embeddingModel,
             EmbeddingStore<TextSegment> embeddingStore,
             VectorStoreHelper vectorStoreHelper,
-            PromptBuilderService promptBuilderService
+            PromptBuilderService promptBuilderService,
+            @Value("${ai.document-qa.top-k:" + DEFAULT_CHAT_TOP_K + "}") int chatTopK
     ) {
 
         // Lọc theo version ngay trong Qdrant, không lấy top-K toàn kho rồi mới lọc (có thể mất hết kết quả
@@ -47,7 +51,7 @@ public class DocumentQAConfig {
         ContentRetriever contentRetriever = EmbeddingStoreContentRetriever.builder()
                 .embeddingStore(embeddingStore)
                 .embeddingModel(embeddingModel)
-                .maxResults(CHAT_TOP_K)
+                .maxResults(chatTopK)
                 .minScore(vectorStoreHelper.minScore())
                 .dynamicFilter(query -> metadataKey(VectorStoreMapper.DOCUMENT_VERSION_ID).isIn(documentVersionIds(query)))
                 .build();

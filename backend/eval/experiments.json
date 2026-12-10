@@ -1,0 +1,63 @@
+{
+  "_comment": "Định nghĩa thí nghiệm. Mỗi variant = một lượt chạy Java runner với các -D property tương ứng, kết quả ở results/<EXP>_<variant>_<mode>/. Mỗi thí nghiệm chỉ thay đổi MỘT biến; các cấu hình khác giữ mặc định của ứng dụng (top-k 5, ngưỡng cosine 0.65, chunk 1000, overlap 200). 'qa_variants' chỉ chạy khi thêm --with-qa (tốn lượt gọi Gemini).",
+  "E1": {
+    "title": "Intent classification",
+    "variable": null,
+    "variants": [{"name": "base", "components": ["intent"], "props": {}}]
+  },
+  "E2": {
+    "title": "Question rewriting enabled vs disabled",
+    "variable": "rewriting",
+    "description": "Trong cùng một lượt chạy, mỗi hội thoại được truy xuất bằng câu hỏi gốc (rewriting tắt) và bằng câu hỏi đã viết lại (rewriting bật) -> so sánh cặp.",
+    "variants": [{"name": "base", "components": ["index", "rewrite"], "props": {}}]
+  },
+  "E3": {
+    "title": "Top-K comparison (3, 5, 10)",
+    "variable": "top_k",
+    "description": "Chỉ số truy xuất ở K=3/5/10 tính trên cùng danh sách xếp hạng độ sâu 10; --with-qa chạy thêm Document QA đầy đủ với từng K.",
+    "variants": [{"name": "c1000", "components": ["index", "retrieval"], "props": {}}],
+    "qa_variants": [
+      {"name": "k3", "components": ["index", "qa"], "props": {"eval.topK": 3}},
+      {"name": "k5", "components": ["index", "qa"], "props": {"eval.topK": 5}},
+      {"name": "k10", "components": ["index", "qa"], "props": {"eval.topK": 10}}
+    ]
+  },
+  "E4": {
+    "title": "Similarity threshold comparison (0.5, 0.65, 0.75)",
+    "variable": "score_threshold",
+    "description": "Ngưỡng cosine áp lên cùng danh sách xếp hạng; --with-qa chạy thêm Document QA đầy đủ với từng ngưỡng.",
+    "variants": [{"name": "c1000", "components": ["index", "retrieval"], "props": {}}],
+    "qa_variants": [
+      {"name": "t050", "components": ["index", "qa"], "props": {"eval.threshold": 0.5}},
+      {"name": "t065", "components": ["index", "qa"], "props": {"eval.threshold": 0.65}},
+      {"name": "t075", "components": ["index", "qa"], "props": {"eval.threshold": 0.75}}
+    ]
+  },
+  "E5": {
+    "title": "Chunk size comparison (500, 1000, 1500)",
+    "variable": "chunk_size",
+    "description": "Mỗi kích thước chunk được index lại vào collection riêng (eval_c500/eval_c1000/eval_c1500), cùng embedding model, cùng overlap 200.",
+    "variants": [
+      {"name": "c500", "components": ["index", "retrieval"], "props": {"eval.chunkSize": 500}},
+      {"name": "c1000", "components": ["index", "retrieval"], "props": {"eval.chunkSize": 1000}},
+      {"name": "c1500", "components": ["index", "retrieval"], "props": {"eval.chunkSize": 1500}}
+    ],
+    "qa_variants": [
+      {"name": "qa_c500", "components": ["index", "qa"], "props": {"eval.chunkSize": 500}},
+      {"name": "qa_c1000", "components": ["index", "qa"], "props": {"eval.chunkSize": 1000}},
+      {"name": "qa_c1500", "components": ["index", "qa"], "props": {"eval.chunkSize": 1500}}
+    ]
+  },
+  "E6": {
+    "title": "Content generation",
+    "variable": null,
+    "variants": [{"name": "base", "components": ["generation"], "props": {}}]
+  },
+  "E7": {
+    "title": "Basic performance / load",
+    "variable": "concurrency",
+    "description": "Độ trễ từng stage của luồng chat DOCUMENT_QA (intent -> rewrite -> RAG). Chạy tuần tự để đo độ trễ; biến thể song song đo throughput (cần hạn mức API trả phí). Tải qua REST API xem load/k6-document-qa.js.",
+    "variants": [{"name": "seq", "components": ["index", "pipeline"], "props": {"eval.concurrency": 1}}],
+    "qa_variants": [{"name": "par4", "components": ["index", "pipeline"], "props": {"eval.concurrency": 4, "eval.rpm": 0}}]
+  }
+}

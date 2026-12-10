@@ -1,0 +1,39 @@
+{
+  "version": "v1",
+  "description": "Bộ tài liệu đánh giá v1: tài liệu thật của chính dự án (báo cáo đồ án, README, hướng dẫn LangChain4j). Không phải tài liệu doanh nghiệp; xem README.md về giới hạn.",
+  "documents": [
+    {
+      "doc_id": "report",
+      "numeric_id": 1001,
+      "title": "Báo cáo đồ án C02 - Enterprise AI Document Assistant",
+      "file": "bao_cao_do_an_c02.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "extension": "docx",
+      "language": "vi",
+      "sha256": "e20e5aff5742514aaf506a91cff31bf2592197f304e0f851c26d31df46d80bb8",
+      "provenance": "BCDK2_C02.docm (thư mục gốc repo) chuyển sang .docx bằng `python -m evalkit corpus-docx`, chỉ bỏ phần macro VBA."
+    },
+    {
+      "doc_id": "readme",
+      "numeric_id": 1002,
+      "title": "README - Enterprise AI Document Assistant",
+      "file": "project_readme.txt",
+      "mime_type": "text/plain",
+      "extension": "txt",
+      "language": "vi",
+      "sha256": "c05dec3a2398c05ba74f793f8dc655a90a7e4b218a29c44e405c5093b3678973",
+      "provenance": "Bản sao README.md ở thư mục gốc repo tại thời điểm tạo corpus v1."
+    },
+    {
+      "doc_id": "langchain4j",
+      "numeric_id": 1003,
+      "title": "LangChain4j trong AI Enterprise Assistant",
+      "file": "langchain4j_guide.txt",
+      "mime_type": "text/plain",
+      "extension": "txt",
+      "language": "vi",
+      "sha256": "038ddf2b4aa3150da50b886206f134c0732f5026a8514662dcab12d88ae09279",
+      "provenance": "Bản sao LANGCHAIN4J.md ở thư mục gốc repo tại thời điểm tạo corpus v1."
+    }
+  ]
+}

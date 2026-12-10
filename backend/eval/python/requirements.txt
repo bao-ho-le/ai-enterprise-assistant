@@ -1,0 +1,12 @@
+# Python 3.11 (khuyến nghị 3.11 hoặc 3.12; ragas 0.2.x chưa hỗ trợ Python 3.14).
+# Phiên bản được ghim để kết quả tái lập; nâng cấp thì ghi lại trong README và chạy lại selftest.
+pandas==2.2.3
+numpy==1.26.4
+scikit-learn==1.5.2
+matplotlib==3.9.2
+# RAGAS + Gemini làm LLM/embeddings chấm điểm
+ragas==0.2.15
+langchain-core==0.3.63
+langchain-google-genai==2.0.10
+# LLM-as-a-Judge (structured JSON output)
+google-genai==1.20.0

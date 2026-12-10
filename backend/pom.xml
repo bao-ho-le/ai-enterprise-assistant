@@ -323,4 +323,73 @@
 		</plugins>
 	</build>
 
+	<profiles>
+		<!-- Module đánh giá chất lượng AI (backend/eval/README.md). Chỉ chạy khi bật profile này, ví dụ:
+		     mvn -Peval test -Deval.component=intent -Deval.mode=smoke -Deval.experiment=E1-smoke
+		     Gọi Gemini và Qdrant THẬT (tốn API). Không ảnh hưởng "mvn test" / "mvn verify" mặc định. -->
+		<profile>
+			<id>eval</id>
+			<properties>
+				<jacoco.skip>true</jacoco.skip>
+				<eval.component></eval.component>
+				<eval.dataset></eval.dataset>
+				<eval.corpus></eval.corpus>
+				<eval.mode></eval.mode>
+				<eval.limit></eval.limit>
+				<eval.ids></eval.ids>
+				<eval.experiment></eval.experiment>
+				<eval.force></eval.force>
+				<eval.root></eval.root>
+				<eval.topK></eval.topK>
+				<eval.threshold></eval.threshold>
+				<eval.chunkSize></eval.chunkSize>
+				<eval.collection></eval.collection>
+				<eval.retrievalDepth></eval.retrievalDepth>
+				<eval.qaRewrite></eval.qaRewrite>
+				<eval.concurrency></eval.concurrency>
+				<eval.maxConsecutiveErrors></eval.maxConsecutiveErrors>
+				<eval.minIntervalMs></eval.minIntervalMs>
+				<eval.rpm></eval.rpm>
+				<eval.maxRetries></eval.maxRetries>
+			</properties>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<configuration>
+							<test>AiEvaluationRunner</test>
+							<failIfNoSpecifiedTests>false</failIfNoSpecifiedTests>
+							<trimStackTrace>false</trimStackTrace>
+							<argLine>-Dfile.encoding=UTF-8</argLine>
+							<systemPropertyVariables>
+								<eval.enabled>true</eval.enabled>
+								<eval.component>${eval.component}</eval.component>
+								<eval.dataset>${eval.dataset}</eval.dataset>
+								<eval.corpus>${eval.corpus}</eval.corpus>
+								<eval.mode>${eval.mode}</eval.mode>
+								<eval.limit>${eval.limit}</eval.limit>
+								<eval.ids>${eval.ids}</eval.ids>
+								<eval.experiment>${eval.experiment}</eval.experiment>
+								<eval.force>${eval.force}</eval.force>
+								<eval.root>${eval.root}</eval.root>
+								<eval.topK>${eval.topK}</eval.topK>
+								<eval.threshold>${eval.threshold}</eval.threshold>
+								<eval.chunkSize>${eval.chunkSize}</eval.chunkSize>
+								<eval.collection>${eval.collection}</eval.collection>
+								<eval.retrievalDepth>${eval.retrievalDepth}</eval.retrievalDepth>
+								<eval.qaRewrite>${eval.qaRewrite}</eval.qaRewrite>
+								<eval.concurrency>${eval.concurrency}</eval.concurrency>
+								<eval.maxConsecutiveErrors>${eval.maxConsecutiveErrors}</eval.maxConsecutiveErrors>
+								<eval.minIntervalMs>${eval.minIntervalMs}</eval.minIntervalMs>
+								<eval.rpm>${eval.rpm}</eval.rpm>
+								<eval.maxRetries>${eval.maxRetries}</eval.maxRetries>
+							</systemPropertyVariables>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
+
 </project>

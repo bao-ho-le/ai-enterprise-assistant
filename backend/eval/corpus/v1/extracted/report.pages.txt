@@ -1,0 +1,2395 @@
+===== PAGE 1 =====
+Báo cáo TTTN Đại học
+BỘ KHOA HỌC VÀ CÔNG NGHỆ
+HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG
+CƠ SỞ TẠI THÀNH PHỐ HỒ CHÍ MINH
+--------------------------
+BÁO CÁO ĐỊNH KỲ TỐT NGHIỆP ĐẠI HỌC
+Đề tài: Thiết kế và xây dựng Trợ lý AI Hỗ trợ Soạn thảo, Tóm tắt và Tra cứu Văn bản Doanh nghiệp sử dụng LLM và LangChain
+Người hướng dẫn :
+ThS. Bùi Tiến Đức
+Sinh viên 1 :
+Lê Võ
+MSSV:
+N22DCCN097
+Sinh viên 2 :
+Trần Nhật Nguyên
+MSSV:
+N22DCCN057
+Sinh viên 3 :
+Nguyễn Ngọc Huy
+MSSV:
+N22DCCN036
+Lớp :
+D22CQCNPM01-N
+Ngành :
+Công nghệ thông tin
+TP. HCM , THÁNG 10/2026
+BỘ KHOA HỌC VÀ CÔNG NGHỆ
+HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG
+CƠ SỞ TẠI THÀNH PHỐ HỒ CHÍ MINH
+--------------------------
+BÁO CÁO ĐỊNH KỲ TỐT NGHIỆP ĐẠI HỌC
+Đề tài: Thiết kế và xây dựng Trợ lý AI Hỗ trợ Soạn thảo, Tóm tắt và Tra cứu Văn bản Doanh nghiệp sử dụng LLM và LangChain
+Người hướng dẫn :
+ThS. Bùi Tiến Đức
+Sinh viên 1 :
+Lê Võ
+MSSV:
+N22DCCN097
+Sinh viên 2 :
+Trần Nhật Nguyên
+MSSV:
+N22DCCN057
+Sinh viên 3 :
+Nguyễn Ngọc Huy
+MSSV:
+N22DCCN036
+Lớp :
+D22CQCNPM01-N
+Ngành:
+Công nghệ thông tin
+TP. HCM , THÁNG 10/2026
+MỤC LỤC
+MỤC LỤC	i
+LỜI CẢM ƠN	iii
+DANH MỤC CÁC BẢNG	v
+DANH MỤC CÁC HÌNH VẼ	vi
+MỞ ĐẦU	vii
+CHƯƠNG 1: TỔNG QUAN	1
+1.1. Tổng quan về hệ thống	1
+1.2. Vai trò người dùng (Actors)	1
+CHƯƠNG 2: CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ SỬ DỤNG	2
+2.1. Frontend	2
+2.2. Backend	2
+2.3. AI Layer	2
+2.4. File Storage	3
+2.5. Định hướng mở rộng	3
+CHƯƠNG 3: PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG	4
+3.1. Sơ đồ Use Case tổng quát	4
+3.2. Đặc tả các Use Case	5
+3.2.1. Upload tài liệu	5
+3.2.8 Đọc file từ Storage (được Document module gọi)	6
+3.2.9 Tạo thư mục mới	6
+3.2.11 Lấy nội dung thư mục	7
+3.2.15 Sinh nội dung AI (Generate / Regenerate)	8
+3.2.19 Tìm kiếm theo ngữ nghĩa	8
+3.2.20 Chat với AI	10
+3.2.21. Đăng nhập	10
+3.2.25. Xem lịch sử tin nhắn	11
+3.2.26. Xử lí tài liệu	12
+3.2.28. Bắt đầu hội thoại Generation	13
+3.2.29. Quản lý tài liệu trong hội thoại	13
+3.2.30. Xem chi tiết hội thoại Document QA	14
+3.2.31. Xem chi tiết hội thoại Generation	15
+3.3. Sơ đồ tuần tự các Use Case	16
+3.3.1 Upload tài liệu	16
+3.3.5 Tổng quan sử dụng AI toàn hệ thống	17
+3.3.8 Đọc file từ Storage (được Document module gọi)	18
+3.3.9 Tạo thư mục mới	18
+3.3.11 Lấy nội dung thư mục	19
+3.3.15 Sinh nội dung AI (Generate / Regenerate)	21
+3.2.19 Tìm kiếm theo ngữ nghĩa	21
+3.2.20 Chat với AI	22
+3.2.23. Đăng nhập	23
+3.2.25 Xem lịch sử tin nhắn	24
+3.2.22. Xử lí tài liệu	24
+3.2.29. Quản lí tài liệu trong hội thoại	26
+3.2.29. Xem chi tiết hội thoại Document QA	26
+3.2.30. Xem chi tiết hội thoại Generation	26
+3.4. Thiết kế cơ sở dữ liệu (Database)	27
+3.4.1 Bảng Document	27
+3.4.2 Bảng Users	28
+3.4.3 Bảng Thư Mục	28
+3.4.4 Bảng Folder	29
+3.4.5 Bảng AI Usage	29
+3.4.6 Bảng Department	30
+3.4.7 Bảng Generation	30
+3.4.8 Bảng Generated Content	31
+3.4.9 Bảng Conversation Memory	32
+3.4.10. Bảng RolePermission	32
+3.4.11. Bảng RefreshToken	32
+3.4.11. Bảng AIConversation	33
+3.4.11. Bảng AIConversationDocument	34
+3.4.11. Bảng AIMessage	34
+3.4.12. Bảng AIMessageSource	34
+CHƯƠNG 4: TRIỂN KHAI HỆ THỐNG	37
+4.1 Giao diện Đăng nhập	37
+4.2 Giao diện quản lí tài liệu	37
+4.3 Giao diện Ai Assistant	38
+4.4 Giao diện admin	40
+CHƯƠNG 5: KIỂM THỬ VÀ ĐÁNH GIÁ HỆ THỐNG	42
+5.1. Tổng quan về kiểm thử	42
+5.1.1. Mục tiêu kiểm thử	42
+5.1.2. Phạm vi kiểm thử	42
+5.1.3. Công cụ kiểm thử	42
+5.2. Kết quả kiểm thử	42
+5.2.1. Upload & quản lý tài liệu	42
+5.2.2. Phân quyền (ABAC/RBAC)	43
+5.2.3. Mapping DTO (gộp toàn bộ)	44
+5.2.4. Repository / DB (PostgreSQL thật)	44
+5.2.5. Workflow E2E (PostgreSQL + MinIO + Qdrant)	44
+5.2.6. Storage MinIO	45
+5.2.7. Xử lý tài liệu (extraction / chunking / orchestration)	45
+5.2.8. Embedding & Vector store	46
+5.2.9. Tìm kiếm ngữ nghĩa	46
+5.2.10. Admin	46
+5.2.11. AI Usage (thống kê sử dụng AI)	47
+5.2.12. Hội thoại AI (Conversation)	48
+5.2.13. Bộ nhớ hội thoại (Memory)	49
+5.2.14. Chat: gửi tin nhắn, nhận diện ý định, handler	49
+5.2.15. LLM & Prompt	50
+5.2.16. Sinh nội dung (Generation)	51
+5.2.17. Hỏi đáp tài liệu (QA) & Tìm kiếm	52
+5.2.18. Tổng hợp kết quả kiểm thử	52
+5.3. Đánh giá kết quả kiểm thử	53
+KẾT LUẬN, KIẾN NGHỊ	54
+Kết quả đạt được	54
+Hạn chế hiện tại	54
+Hướng phát triển	54
+TÀI LIỆU THAM KHẢO	56
+LỜI CẢM ƠN
+Nhóm thực hiện đề tài xin gửi lời cảm ơn chân thành đến TS. Bùi Tiến Đức, giảng viên hướng dẫn, đã trực tiếp định hướng đề tài, góp ý và hỗ trợ nhóm trong suốt quá trình thực hiện. Những ý kiến và định hướng của Thầy đã giúp nhóm xác định rõ phạm vi, hoàn thiện hệ thống và giải quyết các vấn đề phát sinh trong quá trình triển khai.
+Nhóm cũng xin cảm ơn Học viện Công nghệ Bưu chính Viễn thông, cơ sở tại TP. Hồ Chí Minh, và Khoa Công nghệ thông tin 2 đã tạo môi trường học tập cùng những điều kiện cần thiết để nhóm thực hiện và hoàn thành đề tài.
+Cuối cùng, ba thành viên Lê Võ, Trần Nhật Nguyên và Nguyễn Ngọc Huy xin ghi nhận sự phối hợp và hỗ trợ lẫn nhau trong suốt quá trình thực hiện, từ phân tích yêu cầu, thiết kế hệ thống, phát triển các chức năng đến kiểm thử và hoàn thiện sản phẩm.
+Trong quá trình thực hiện, báo cáo khó tránh khỏi những thiếu sót. Nhóm rất mong nhận được những góp ý của quý Thầy/Cô để có thể tiếp tục hoàn thiện đề tài và nâng cao kiến thức, kinh nghiệm của mình.
+TP. Hồ Chí Minh, ngày 20 tháng 10 năm 2026.
+Nhóm thực hiện
+Lê Võ
+Trần Nhật Nguyên
+Nguyễn Ngọc Huy
+DANH MỤC CÁC BẢNG
+3.1 Bảng Document	27
+3.2 Bảng Users	28
+3.3 Bảng Thư Mục	28
+3.4 Bảng Folder	29
+3.5 Bảng AI Usage	29
+3.6 Bảng Department	30
+3.7 Bảng Generation	30
+3.8 Bảng Generated Content	31
+3.9 Bảng Conversation Memory	32
+3.10 Bảng RolePermission	32
+3.11 Bảng RefreshToken	33
+3.12 Bảng AIConversation	33
+3.13 Bảng AIConversationDocument	34
+3.14 Bảng AIMessage	34
+3.15 Bảng AIMessageSource	34
+5.1 Kết quả kiểm thử Upload & quản lý tài liệu	42
+5.2 Kết quả kiểm thử Phân quyền (ABAC)	43
+5.3 Kết quả kiểm thử Mapping DTO 	44
+5.4 Kết quả kiểm thử Repository / DB 	44
+5.5 Kết quả kiểm thử Workflow Upload File(PostgreSQL + MinIO + Qdrant)	45
+5.6 Kết quả kiểm thử nhóm Storage MinIO	45
+5.7 Kết quả kiểm thử Xử lý tài liệu (extraction / chunking / orchestration)	45
+5.8 Kết quả kiểm thử Embedding & Vector store	46
+5.9 Kết quả kiểm thử Tìm kiếm ngữ nghĩa	46
+5.10 Kết quả kiểm thử Admin	47
+5.11 Kết quả kiểm thử AI Usage (thống kê sử dụng AI)	47
+5.12 Kết quả kiểm thử Hội thoại AI (Conversation)	48
+5.13 Kết quả kiểm thử Bộ nhớ hội thoại (Memory)	49
+5.14 Kết quả kiểm thử nhóm Chat: gửi tin nhắn, nhận diện ý định, handler	49
+5.15 Kết quả kiểm thử LLM & Prompt	50
+5.16 Kết quả kiểm thử Sinh nội dung (Generation)	51
+5.17 Kết quả kiểm thử nhóm Hỏi đáp tài liệu (QA) & Tìm kiếm	52
+5.18 Tổng hợp kết quả kiểm thử theo nhóm chức năng	52
+DANH MỤC CÁC HÌNH VẼ
+Hình 3.1. Sơ đồ Use Case tổng quát	4
+Hình 3.2. Sơ đồ use case — Upload tài liệu	5
+Hình 3.3. Sơ đồ use case — Admin xem tổng quan AI Usage	6
+Hình 3.4. Sơ đồ use case — Đọc file từ Storage	6
+Hình 3.5. Sơ đồ use case — Tạo thư mục mới	7
+Hình 3.6. Sơ đồ use case — Lấy nội dung thư mục	7
+Hình 3.7. Sơ đồ use case — Sinh nội dung AI	8
+Hình 3.8. Sơ đồ use case — Tìm kiếm theo ngữ nghĩa	9
+Hình 3.9. Sơ đồ use case — Chat với AI	10
+Hình 3.10. Sơ đồ use case — Đăng nhập	11
+Hình 3.11. Sơ đồ use case — Xem lịch sử tin nhắn	11
+Hình 3.12. Sơ đồ use case — Xử lý tài liệu	12
+Hình 3.13. Sơ đồ use case — Bắt đầu hội thoại Generation	13
+Hình 3.14. Sơ đồ use case — Quản lý tài liệu trong hội thoại	14
+Hình 3.15. Sơ đồ use case — Xem chi tiết hội thoại Document QA	15
+Hình 3.16. Sơ đồ use case — Xem chi tiết hội thoại Generation	16
+Hình 3.17. Sơ đồ sequence — Upload tài liệu (batch)	17
+Hình 3.18. Sơ đồ sequence — Admin xem tổng quan AI Usage	18
+Hình 3.19. Sơ đồ sequence — Đọc file từ Storage	18
+Hình 3.20. Sơ đồ sequence — Tạo thư mục	19
+Hình 3.21. Sơ đồ sequence — Lấy nội dung thư mục	20
+Hình 3.22. Sơ đồ sequence — Sinh nội dung AI	21
+Hình 3.23. Sơ đồ sequence — Tìm kiếm theo ngữ nghĩa	22
+Hình 3.24. Sơ đồ sequence — Chat với AI	23
+Hình 3.25. Sơ đồ sequence — Đăng nhập	23
+Hình 3.26. Sơ đồ sequence — Xem lịch sử tin nhắn	24
+Hình 3.27. Sơ đồ sequence — Xử lý tài liệu (1/2)	25
+Hình 3.28. Sơ đồ sequence — Xử lý tài liệu (2/2)	25
+Hình 3.29. Sơ đồ sequence — Quản lý tài liệu trong hội thoại	26
+Hình 3.30. Sơ đồ sequence — Xem chi tiết hội thoại Document QA	26
+Hình 3.31. Sơ đồ sequence — Xem chi tiết hội thoại Generation	27
+Hình 3.32. Sơ đồ ERD tổng thể cơ sở dữ liệu	36
+Hình 4.1. Giao diện Đăng nhập	37
+Hình 4.2. Giao diện quản lý tài liệu	37
+Hình 4.3. Giao diện AI Assistant (1/4)	38
+Hình 4.4. Giao diện AI Assistant (2/4)	38
+Hình 4.5. Giao diện AI Assistant (3/4)	39
+Hình 4.6. Giao diện AI Assistant (4/4)	39
+Hình 4.7. Giao diện Admin (1/3)	40
+Hình 4.8. Giao diện Admin (2/3)	40
+Hình 4.9. Giao diện Admin (3/3)	41
+Báo cáo TTTN Đại học
+i
+Nhóm_C02
+MỞ ĐẦU
+Đề tài được lựa chọn xuất phát từ nhu cầu ứng dụng trí tuệ nhân tạo (AI) vào việc hỗ trợ quản lý, khai thác và xử lý tài liệu trong môi trường doanh nghiệp, đặc biệt trong bối cảnh lượng thông tin ngày càng lớn và yêu cầu xử lý nhanh, chính xác ngày càng cao. Mục đích của đề tài là nghiên cứu và xây dựng hệ thống trợ lý AI cho phép người dùng quản lý tài liệu, trao đổi với AI, tìm kiếm thông tin trong tài liệu và hỗ trợ tạo ra các nội dung như email, báo cáo và bản tóm tắt. Đề tài tập trung nghiên cứu các công nghệ như Spring Boot, Spring Security, JWT, lưu trữ tài liệu, xử lý và chia nhỏ nội dung, embedding, tìm kiếm ngữ nghĩa và mô hình RAG nhằm xây dựng một hệ thống có khả năng mở rộng và đáp ứng các yêu cầu thực tế. Phạm vi nghiên cứu tập trung vào các chức năng quản lý người dùng, phân quyền, quản lý tài liệu, hội thoại AI, truy xuất thông tin từ tài liệu và sinh nội dung bằng AI. Phương pháp nghiên cứu chủ yếu gồm nghiên cứu lý thuyết, khảo sát các công nghệ liên quan, phân tích yêu cầu, thiết kế kiến trúc hệ thống, xây dựng và kiểm thử các chức năng thông qua API.
+Đề tài được tổ chức gồm các phần trình bày tổng quan, cơ sở lý thuyết, phân tích và thiết kế hệ thống, quá trình triển khai,  đánh giá kết quả đạt được.
+Báo cáo TTTN Đại học									            Mở đầu
+ix
+Nhóm_C02
+CHƯƠNG 1: TỔNG QUAN
+1.1. Tổng quan về hệ thống
+Trong bối cảnh chuyển đổi số, lượng tài liệu và tri thức nội bộ doanh nghiệp ngày càng lớn, gây khó khăn cho việc lưu trữ, tìm kiếm và khai thác thông tin. Hệ thống quản lý tài liệu doanh nghiệp tích hợp AI được phát triển nhằm kết hợp quản lý tài liệu với khả năng khai thác tri thức thông minh.
+Bên cạnh các chức năng quản lý, phân quyền và quản lý vòng đời tài liệu, hệ thống tích hợp AI với các tính năng chính:
+· Semantic Search: tìm kiếm tài liệu dựa trên ngữ nghĩa và ngữ cảnh.
+· Document QA: đặt câu hỏi trực tiếp trên nội dung tài liệu và nhận câu trả lời kèm nguồn tham khảo.
+· Tự động hóa: hỗ trợ tóm tắt tài liệu, soạn thảo email và báo cáo.
+Hệ thống hướng đến việc giúp doanh nghiệp quản lý tài liệu hiệu quả hơn và khai thác tri thức nội bộ nhanh chóng, chính xác hơn.
+1.2. Vai trò người dùng (Actors)
+Để đảm bảo tính bảo mật và quy trình vận hành chặt chẽ của một hệ thống cấp doanh nghiệp (Enterprise-level), ứng dụng được thiết kế với cơ chế phân quyền chi tiết (Role-Based Access Control) dành cho 4 nhóm đối tượng chính:
+· System Admin (Quản trị viên hệ thống): Nắm giữ đặc quyền cao nhất. Admin không chỉ vận hành, duy trì tính ổn định của toàn bộ nền tảng mà còn chịu trách nhiệm quản lý tài khoản, phân bổ tài nguyên AI và giám sát an toàn thông tin toàn cục.
+· Manager (Quản lý cấp trung/Trưởng phòng): Đóng vai trò là "người gác cổng" về mặt nội dung cho phòng ban của mình. Manager có toàn quyền khai thác, quản lý tài liệu trong phạm vi phòng ban, đồng thời chịu trách nhiệm kiểm duyệt, phê duyệt các yêu cầu thay đổi/cập nhật tài liệu từ nhân viên cấp dưới để đảm bảo tính chính xác và đồng nhất.
+· Employee (Nhân viên): Là những người đóng góp và sử dụng tri thức hàng ngày. Họ tận dụng sức mạnh của AI để tối ưu hóa công việc tra cứu và soạn thảo. Tuy nhiên, để đảm bảo chất lượng tài liệu chung, mọi thao tác chỉnh sửa hoặc ban hành tài liệu mới của Employee đều phải tuân theo luồng phê duyệt (Approval Workflow) thông qua Manager.
+· Supervisor (Kiểm toán viên độc lập): Nhóm người dùng đặc thù (thường là các chuyên gia tư vấn, kiểm toán viên từ bên thứ ba). Họ được cấp quyền truy cập dạng "Read-only" (Chỉ đọc) trên toàn hệ thống hoặc một phần hệ thống để phục vụ công tác thanh tra, đánh giá tính tuân thủ mà không làm thay đổi hay ảnh hưởng đến tính toàn vẹn của dữ liệu gốc.
+Báo cáo TTTN Đại học							       CHƯƠNG 1: TỔNG QUAN
+Nhóm_C02		1
+CHƯƠNG 2: CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ SỬ DỤNG
+2.1. Frontend
+Giao diện người dùng được xây dựng theo hướng User-Centric, tập trung vào tính trực quan, nhất quán và hiệu quả khi thao tác với tài liệu và các chức năng AI.
+· Next.js: Framework frontend dựa trên React, hỗ trợ nhiều chiến lược rendering và tối ưu trải nghiệm người dùng.
+· Tailwind CSS: Framework CSS theo hướng Utility-first, giúp xây dựng giao diện nhất quán và responsive.
+· Axios: Thư viện giao tiếp với REST API, hỗ trợ interceptor để quản lý Access Token, Refresh Token và xử lý lỗi xác thực.
+2.2. Backend
+Backend là thành phần trung tâm, chịu trách nhiệm xử lý nghiệp vụ, quản lý dữ liệu, xác thực và cung cấp REST API.
+· Spring Boot: Framework chính để xây dựng RESTful API, phù hợp với hệ thống doanh nghiệp và dễ mở rộng.
+· Spring Security + JWT: Triển khai Authentication và Authorization với Access Token và Refresh Token.
+· PostgreSQL: Cơ sở dữ liệu quan hệ, lưu trữ người dùng, tài liệu, quyền truy cập, metadata và dữ liệu hệ thống.
+· Docker: Container hóa các thành phần, giúp chuẩn hóa môi trường và đơn giản hóa quá trình triển khai.
+2.3. AI Layer
+Quy trình RAG tổng quát
+Tầng AI chịu trách nhiệm xử lý các chức năng thông minh, với RAG (Retrieval-Augmented Generation) làm kiến trúc chính. Hệ thống truy xuất nội dung liên quan từ kho tài liệu và sử dụng làm context cho LLM, giúp tăng độ chính xác và giảm hallucination.
+· LangChain4j: Cung cấp abstraction để tích hợp Gemini LLM và Embedding Model trong backend Java.
+· Google Gemini: LLM dùng để xử lý câu hỏi và sinh câu trả lời dựa trên context được truy xuất.
+· Gemini Embedding: Chuyển đổi văn bản thành vector, phục vụ semantic search và RAG.
+· Qdrant: Lưu trữ embedding và thực hiện similarity search để tìm các đoạn tài liệu liên quan.
+Quy trình RAG:
+Document → Chunking → Embedding → Vector Database → Similarity Search → Context → LLM → Response
+2.4. File Storage
+Hệ thống sử dụng Object Storage để tách biệt dữ liệu nghiệp vụ và file tài liệu lớn.
+· MinIO: Lưu trữ các file như PDF, Word, Excel theo giao thức S3. PostgreSQL chỉ lưu metadata và thông tin tham chiếu đến file.
+Cách tiếp cận này giúp giảm tải PostgreSQL, dễ mở rộng dung lượng lưu trữ và thuận tiện tích hợp các dịch vụ S3 trong tương lai.
+2.5. Định hướng mở rộng
+Kiến trúc hệ thống được thiết kế theo hướng modular và có khả năng mở rộng khi số lượng người dùng, tài liệu và yêu cầu xử lý AI tăng lên.
+· Redis: Có thể được tích hợp làm lớp caching cho các dữ liệu có tần suất truy cập cao như metadata, session-related data hoặc kết quả của một số truy vấn phù hợp. Việc sử dụng cache cần được đánh giá dựa trên workload thực tế và benchmark trước khi triển khai rộng rãi.
+· Apache Kafka: Có thể được sử dụng để xử lý bất đồng bộ các tác vụ tốn nhiều thời gian như OCR, document parsing, chunking và embedding. Khi người dùng upload nhiều tài liệu cùng lúc, các tác vụ này có thể được đưa vào event stream để xử lý ở background, giúp giảm thời gian phản hồi của API upload.
+· Asynchronous Processing: Các tác vụ AI và xử lý tài liệu có thời gian thực thi dài có thể được tách khỏi request-response flow thông qua message queue hoặc event streaming. Điều này giúp API chính phản hồi nhanh hơn và tăng khả năng xử lý đồng thời.
+· Modular Monolith → Microservices: Trong giai đoạn đầu, hệ thống có thể duy trì kiến trúc modular monolith nhằm giảm độ phức tạp trong phát triển và vận hành. Khi hệ thống đạt quy mô lớn hơn, các module có nhu cầu mở rộng hoặc triển khai độc lập có thể được tách thành các microservices riêng biệt, chẳng hạn như Auth Service, Document Service và AI Service.
+Cách tiếp cận này giúp hệ thống phát triển theo từng giai đoạn, tránh đưa microservices vào quá sớm trong khi vẫn đảm bảo khả năng mở rộng kiến trúc về lâu dài.
+Báo cáo TTTN Đại học			  CHƯƠNG 2: CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ SỬ DỤNG
+Nhóm_C02											1
+CHƯƠNG 3: PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG
+3.1. Sơ đồ Use Case tổng quát
+Hình 3.1. Sơ đồ Use Case tổng quát
+Sơ đồ Use Case tổng quát mô tả các chức năng chính của hệ thống Enterprise AI Document Assistant và sự tương tác giữa hai nhóm người dùng chính là Người dùng và Admin. Người dùng có thể thực hiện các chức năng xác thực, quản lý tài liệu, quản lý thư mục và sử dụng các chức năng hỗ trợ AI.
+Admin kế thừa các chức năng của Người dùng, đồng thời được cung cấp thêm các chức năng quản lý người dùng, quản lý phòng ban, quản lý AI Usage & Analytics và các chức năng quản trị hệ thống. Các chức năng quản trị yêu cầu vai trò ADMIN và tiếp tục được kiểm tra quyền ở tầng service.
+Bên cạnh các chức năng tương tác trực tiếp với người dùng, hệ thống còn có Xử lý tài liệu được thực hiện tự động ở phía nền. Sau khi tài liệu được tải lên, tiến trình xử lý thực hiện trích xuất văn bản, chia nội dung thành các chunk và sinh vector embedding để phục vụ các chức năng AI và tìm kiếm.
+3.2. Đặc tả các Use Case
+3.2.1. Upload tài liệu
+Hình 3.2. Sơ đồ use case — Upload tài liệu
+Mô tả nghiệp vụ:
+Nhận nhiều file (multipart/form-data) kèm metadata (DocumentBatchUploadRequest) cho từng file.
+Validate file (định dạng, dung lượng) và validate số lượng file khớp với số metadata.
+Kiểm tra quyền tạo tài liệu (documentAuthorizationService.requireCreate()).
+Với mỗi file: lưu vào MinIO → tạo FileEntity → xác định thư mục đích (FolderService) → tạo Document → tạo DocumentVersion (version = 1) → gán currentVersion cho Document.
+Sau khi lưu xong tất cả, bắn sự kiện DocumentVersionCreatedBatchEvent để hệ thống xử lý bất đồng bộ (OCR/Embedding/Indexing cho AI).
+Trả về danh sách DocumentUploadResponse.
+Actor: User đã đăng nhập (có quyền CREATE document).
+3.2.3. Tổng quan AI Usage toàn hệ thống
+Hình 3.3. Sơ đồ use case — Admin xem tổng quan AI Usage
+Mô tả nghiệp vụ: Admin xem thống kê usage AI (tổng token, chi phí, số request...) theo khoảng thời gian, có thể lọc theo userId/departmentId. Tái sử dụng AIUsageLogService cho log chi tiết vì Admin có quyền AI_USAGE_READ_ALL.
+3.2.8 Đọc file từ Storage (được Document module gọi)
+Hình 3.4. Sơ đồ use case — Đọc file từ Storage
+Mô tả nghiệp vụ: Không có REST endpoint riêng (dùng nội bộ), lấy object stream từ MinIO theo bucket + objectKey, bọc thành InputStreamResource để trả về cho client tải xuống (xem sequence 1.2 ở trên — đây chính là bước Storage -> Minio: getObject).
+3.2.9 Tạo thư mục mới
+Hình 3.5. Sơ đồ use case — Tạo thư mục mới
+Mô tả nghiệp vụ:
+· Validate request (tên, parentId bắt buộc).
+· Tìm folder cha, kiểm tra parent chưa bị xóa (validateFolderStatus).
+· Kiểm tra quyền tạo con trong folder cha (FolderAuthorizationHelper.requireCreate).
+· Kiểm tra tên không trùng với folder khác cùng cấp cha (validateNameNotDuplicated).
+· Map thành entity Folder (gán owner + department từ user hiện tại) và lưu.
+3.2.11 Lấy nội dung thư mục
+Hình 3.6. Sơ đồ use case — Lấy nội dung thư mục
+Mô tả nghiệp vụ:
+· Resolve folder hiện tại (nếu folderId = null → dùng root, phục vụ endpoint /folders/root/contents).
+· Kiểm tra quyền đọc.
+· Lấy toàn bộ subfolder ACTIVE (không phân trang), lọc theo quyền đọc của user cho từng folder con.
+· Lấy document trong folder (có phân trang, giới hạn theo documentAuthorizationService.currentAccessScope()).
+· Trả về FolderContentsResponse gồm: folder hiện tại, breadcrumb, danh sách subfolders, trang documents.
+3.2.15 Sinh nội dung AI (Generate / Regenerate)
+Hình 3.7. Sơ đồ use case — Sinh nội dung AI
+Mô tả nghiệp vụ:
+· Kiểm tra quyền AI_DOCUMENT_GENERATION; tìm conversation ACTIVE thuộc sở hữu user, type phải thuộc nhóm generation.
+· Chọn GenerationHandler theo conversationType (strategy pattern); handler dựng GenerationContext (prompt, title, generatedType) từ inputData và tài liệu đính kèm.
+· Tạo bản ghi Generation (trạng thái RUNNING), gọi LLM với prompt.
+· Tạo GeneratedContent (title, content), gán vào Generation, cập nhật Generation thành COMPLETED, ghi AI usage log SUCCESS.
+· Nếu lỗi LLM/RuntimeException: cập nhật Generation thành FAILED kèm errorMessage, ghi usage log FAILED, ném lỗi GENERATION_RUN_FAILED.
+Actor: Người dùng đã đăng nhập có quyền AI_DOCUMENT_GENERATION.
+3.2.19 Tìm kiếm theo ngữ nghĩa
+Hình 3.8. Sơ đồ use case — Tìm kiếm theo ngữ nghĩa
+Mô tả nghiệp vụ:
+· Kiểm tra quyền AI_SEMANTIC_SEARCH và validate request; nhận keyword, topK và documentId tùy chọn.
+· Sinh embedding cho keyword thông qua Embedding Service; thực hiện semantic search trên Qdrant với vector truy vấn, giới hạn topK và tùy chọn lọc theo documentId.
+· Nạp các Document tương ứng với kết quả tìm kiếm; chỉ giữ các document đang ở trạng thái ACTIVE và user có quyền đọc.
+· Lọc các hit thuộc version cũ, chỉ giữ kết quả có documentVersionId khớp với current version của Document.
+· Nếu có kết quả hợp lệ, trả về danh sách SemanticSearchResult; nếu không có kết quả, trả về danh sách rỗng và ghi AI usage log SUCCESS.
+· Nếu xảy ra lỗi trong quá trình embedding hoặc tìm kiếm, ghi AI usage log FAILED và ném lỗi tìm kiếm semantic.
+Actor: Người dùng đã đăng nhập có quyền AI_SEMANTIC_SEARCH.
+3.2.20 Chat với AI
+Hình 3.9. Sơ đồ use case — Chat với AI
+Mô tả nghiệp vụ:
+· Kiểm tra nội dung, conversation ACTIVE thuộc user và lưu tin nhắn USER.
+· Phân loại intent bằng IntentClassifier và kiểm tra permission tương ứng.
+· Định tuyến xử lý theo intent: DOCUMENT_QA sử dụng memory, Qdrant và LLM; SUMMARY tóm tắt tài liệu; GENERAL_CHAT trả lời chung; CONVERSATION_SUMMARY tóm tắt hội thoại.
+· Lưu tin nhắn ASSISTANT; với DOCUMENT_QA lưu thêm nguồn trích dẫn và ghi AI usage log SUCCESS.
+· Sau khi trả lời thành công, cập nhật conversation memory và trả về MessageResponse.
+· Nếu QA thất bại ở LLM/retrieval, ghi log FAILED, trả assistant = null và không cập nhật memory. Các lỗi permission, conversation hoặc tài liệu không hợp lệ được báo lỗi tương ứng.
+Actor: Người dùng đã đăng nhập với permission phù hợp theo intent.
+3.2.21. Đăng nhập
+Hình 3.20. Sơ đồ use case — Đăng nhập
+Mô tả nghiệp vụ:
+· Người dùng nhập tên đăng nhập và mật khẩu.
+· Hệ thống xác thực thông tin qua AuthenticationManager: kiểm tra tài khoản tồn tại, mật khẩu khớp và tài khoản đang ở trạng thái enabled.
+· Hệ thống sinh access token (JWT) từ thông tin định danh người dùng.
+· Hệ thống sinh refresh token, lưu bản ghi kèm jti và bản băm SHA-256, thời hạn hiệu lực 24 giờ, trạng thái chưa thu hồi.
+· Hệ thống trả về cặp access token/refresh token cho client.
+· Nếu sai thông tin đăng nhập hoặc tài khoản bị vô hiệu hoá, hệ thống từ chối và không cấp token.
+Actor: Người dùng chưa đăng nhập.
+3.2.25. Xem lịch sử tin nhắn
+Hình 3.31. Sơ đồ use case — Xem lịch sử tin nhắn
+Mô tả nghiệp vụ:
+· Người dùng yêu cầu xem lại các tin nhắn trong một hội thoại thuộc sở hữu của mình.
+· Hệ thống kiểm tra hội thoại đang ở trạng thái hoạt động và thuộc quyền sở hữu người dùng.
+· Hệ thống truy vấn tin nhắn theo cơ chế con trỏ beforeId (mốc cố định, không bị xáo trộn khi có tin nhắn mới phát sinh), lấy các tin nhắn có id nhỏ hơn mốc, sắp xếp giảm dần theo id; nếu không truyền beforeId thì lấy các tin nhắn mới nhất.
+· Số lượng tin nhắn trả về theo tham số size, mặc định 20.
+· Hệ thống trả về danh sách tin nhắn kèm cờ cho biết còn tin nhắn cũ hơn để tải tiếp hay không.
+Actor: Người dùng đã đăng nhập, là chủ sở hữu hội thoại.
+3.2.26. Xử lí tài liệu
+Hình 3.42. Sơ đồ use case — Xử lý tài liệu
+Mô tả nghiệp vụ:
+· Sau khi một phiên bản tài liệu mới được tạo (từ upload lần đầu hoặc upload phiên bản mới), tiến trình nền được kích hoạt để xử lý phiên bản đó.
+· Hệ thống lấy thông tin phiên bản tài liệu, cập nhật trạng thái sang đang xử lý (PROCESSING), sau đó tải file gốc từ kho lưu trữ MinIO.
+· Hệ thống trích xuất nội dung văn bản từ file bằng công cụ trích xuất văn bản.
+· Hệ thống chia nội dung văn bản thành các đoạn nhỏ (chunk) theo cấu hình đã định.
+· Với mỗi chunk, hệ thống gọi dịch vụ sinh embedding để tạo vector đại diện ngữ nghĩa.
+· Nếu phiên bản đang được xử lý lại, hệ thống xoá dữ liệu văn bản và chunk cũ trước khi lưu dữ liệu mới.
+· Hệ thống lưu nội dung văn bản đầy đủ, phương thức trích xuất, cùng danh sách chunk (chỉ số, nội dung, vector embedding, số lượng token).
+· Sau khi hoàn tất, hệ thống cập nhật trạng thái phiên bản tài liệu thành sẵn sàng sử dụng (READY).
+· Nếu không tìm thấy phiên bản, không tải được file, không trích xuất được nội dung, hoặc dịch vụ embedding không khả dụng, hệ thống cập nhật trạng thái thành thất bại (FAILED) kèm thông tin lỗi để phục vụ việc xử lý lại.
+Actor: Tiến trình nền (Background Worker – hệ thống tự động thực hiện, không có tương tác trực tiếp từ người dùng).
+3.2.28. Bắt đầu hội thoại Generation
+Hình 3.53. Sơ đồ use case — Bắt đầu hội thoại Generation
+Mô tả nghiệp vụ:
+· Người dùng chọn loại nội dung cần AI sinh ra (email, báo cáo, tóm tắt, biên bản họp, biểu mẫu...), có thể kèm theo tài liệu tham khảo và dữ liệu đầu vào cần thiết cho việc sinh nội dung.
+· Hệ thống kiểm tra loại hội thoại phải thuộc nhóm generation hợp lệ.
+· Hệ thống kiểm tra quyền tạo hội thoại (CONVERSATION_CREATE) và quyền sử dụng tính năng sinh nội dung (AI_DOCUMENT_GENERATION).
+· Hệ thống tạo mới hội thoại với loại tương ứng, gán người dùng hiện tại làm chủ sở hữu.
+· Nếu có tài liệu được chọn, hệ thống đính kèm các phiên bản tài liệu vào hội thoại.
+· Hệ thống kích hoạt việc sinh nội dung lần đầu dựa trên dữ liệu đầu vào và tài liệu đính kèm (nếu có), gọi AI để tạo nội dung.
+· Hệ thống trả về thông tin hội thoại cùng kết quả sinh nội dung đầu tiên.
+· Nếu quá trình sinh nội dung thất bại, lỗi được ghi nhận nhưng hội thoại vẫn được tạo để người dùng có thể thử sinh lại.
+Actor: Người dùng đã đăng nhập có quyền CONVERSATION_CREATE và AI_DOCUMENT_GENERATION.
+3.2.29. Quản lý tài liệu trong hội thoại
+Hình 3.64. Sơ đồ use case — Quản lý tài liệu trong hội thoại
+Mô tả nghiệp vụ:
+· Người dùng có thể đính kèm thêm hoặc gỡ bỏ các phiên bản tài liệu dùng làm ngữ cảnh AI cho một hội thoại đang hoạt động.
+· Khi đính kèm: hệ thống kiểm tra quyền cập nhật hội thoại (CONVERSATION_UPDATE), xác định hội thoại đang hoạt động và thuộc sở hữu người dùng; loại bỏ các id trùng lặp trong yêu cầu; kiểm tra toàn bộ phiên bản tài liệu được yêu cầu đều tồn tại; loại bỏ tài liệu đã bị xoá mềm; kiểm tra người dùng có quyền đọc tất cả tài liệu tương ứng để tránh đưa tài liệu ngoài phạm vi quyền vào ngữ cảnh AI; sau đó chỉ thêm mới các tài liệu chưa từng được đính kèm, các tài liệu đã đính kèm trước đó được bỏ qua mà không báo lỗi.
+· Khi gỡ tài liệu: hệ thống kiểm tra quyền cập nhật hội thoại, xác định hội thoại đang hoạt động và thuộc sở hữu người dùng, tìm bản ghi đính kèm tương ứng và xoá khỏi hội thoại.
+· Sau mỗi thao tác, hệ thống trả về danh sách tài liệu hiện đang đính kèm trong hội thoại.
+· Nếu phiên bản tài liệu không tồn tại, đã bị xoá, người dùng không có quyền đọc, hoặc tài liệu chưa từng được đính kèm khi thực hiện gỡ, hệ thống báo lỗi tương ứng.
+Actor: Người dùng đã đăng nhập có quyền CONVERSATION_UPDATE, là chủ sở hữu hội thoại.
+3.2.30. Xem chi tiết hội thoại Document QA
+Hình 3.75. Sơ đồ use case — Xem chi tiết hội thoại Document QA
+Mô tả nghiệp vụ:
+· Người dùng yêu cầu xem chi tiết một hội thoại hỏi-đáp tài liệu thuộc sở hữu của mình.
+· Hệ thống kiểm tra quyền đọc hội thoại (CONVERSATION_READ), xác định hội thoại đang hoạt động và thuộc sở hữu người dùng.
+· Hệ thống lấy danh sách tài liệu đang đính kèm và kiểm tra xem có tài liệu nào trong số đó đã bị xoá mềm hay không, để cảnh báo cho người dùng.
+· Hệ thống lấy một số lượng tin nhắn gần nhất trong hội thoại (mặc định 20, có thể tuỳ chỉnh) để hiển thị.
+· Hệ thống trả về thông tin tổng hợp gồm: thông tin hội thoại, danh sách tài liệu đính kèm (kèm cờ cảnh báo tài liệu đã xoá), và các tin nhắn gần nhất.
+· Nếu hội thoại không tồn tại, không thuộc sở hữu người dùng, hoặc không đúng loại Document QA, hệ thống báo lỗi.
+Actor: Người dùng đã đăng nhập có quyền CONVERSATION_READ, là chủ sở hữu hội thoại.
+3.2.31. Xem chi tiết hội thoại Generation
+Hình 3.86. Sơ đồ use case — Xem chi tiết hội thoại Generation
+Mô tả nghiệp vụ:
+· Người dùng yêu cầu xem chi tiết một hội thoại sinh nội dung thuộc sở hữu của mình.
+· Hệ thống kiểm tra quyền đọc hội thoại (CONVERSATION_READ), xác định hội thoại đang hoạt động, thuộc sở hữu người dùng và loại hội thoại phải thuộc nhóm generation.
+· Hệ thống lấy lượt sinh nội dung (generation) gần nhất của hội thoại; nếu chưa có lượt sinh nào, hệ thống báo lỗi.
+· Nếu hội thoại không thuộc loại EMAIL, hệ thống lấy thêm danh sách tài liệu đang đính kèm cùng cờ cảnh báo tài liệu đã bị xoá mềm (loại EMAIL không có tài liệu đính kèm).
+· Hệ thống trả về thông tin tổng hợp gồm: thông tin hội thoại, kết quả generation gần nhất, và danh sách tài liệu đính kèm (nếu áp dụng).
+· Nếu hội thoại không tồn tại, không thuộc sở hữu người dùng, không đúng nhóm loại generation, hoặc chưa có lượt sinh nội dung nào, hệ thống báo lỗi tương ứng.
+Actor: Người dùng đã đăng nhập có quyền CONVERSATION_READ, là chủ sở hữu hội thoại.
+3.3. Sơ đồ tuần tự các Use Case
+3.3.1 Upload tài liệu
+Hình 3.97. Sơ đồ sequence — Upload tài liệu (batch)
+3.3.5 Tổng quan sử dụng AI toàn hệ thống
+Hình 3.18. Sơ đồ sequence — Admin xem tổng quan AI Usage
+3.3.8 Đọc file từ Storage (được Document module gọi)
+Hình 3.19. Sơ đồ sequence — Đọc file từ Storage
+3.3.9 Tạo thư mục mới
+Hình 3.20. Sơ đồ sequence — Tạo thư mục
+3.3.11 Lấy nội dung thư mục
+Hình 3.21. Sơ đồ sequence — Lấy nội dung thư mục
+3.3.15 Sinh nội dung AI (Generate / Regenerate)
+Hình 3.22. Sơ đồ sequence — Sinh nội dung AI
+3.2.19 Tìm kiếm theo ngữ nghĩa
+Hình 3.23. Sơ đồ sequence — Tìm kiếm theo ngữ nghĩa
+3.2.20 Chat với AI
+Hình 3.24. Sơ đồ sequence — Chat với AI
+3.2.23. Đăng nhập
+Hình 3.25. Sơ đồ sequence — Đăng nhập
+3.2.25 Xem lịch sử tin nhắn
+Hình 3.26. Sơ đồ sequence — Xem lịch sử tin nhắn
+3.2.22. Xử lí tài liệu
+Hình 3.27. Sơ đồ sequence — Xử lý tài liệu (1/2)
+3.2.28. Bắt đầu hội thoại Generation
+Hình 3.28. Sơ đồ sequence — Xử lý tài liệu (2/2)
+3.2.29. Quản lí tài liệu trong hội thoại
+Hình 3.29. Sơ đồ sequence — Quản lý tài liệu trong hội thoại
+3.2.29. Xem chi tiết hội thoại Document QA
+Hình 3.30. Sơ đồ sequence — Xem chi tiết hội thoại Document QA
+3.2.30. Xem chi tiết hội thoại Generation
+Hình 3.31. Sơ đồ sequence — Xem chi tiết hội thoại Generation
+3.4. Thiết kế cơ sở dữ liệu (Database)
+3.4.1 Bảng Document
+Bảng 3.1. Bảng tài liệu (bảng: documents)
+Tên thuộc tính
+Kiểu dữ liệu
+Thuộc tính kèm
+Mô tả
+id
+BIGINT
+PK, AUTO_INCREMENT, NOT NULL
+Định danh duy nhất của tài liệu.
+title
+VARCHAR(500)
+NOT NULL
+Tiêu đề tài liệu.
+description
+TEXT
+NULLABLE
+Mô tả chi tiết về tài liệu.
+current_version_id
+BIGINT
+FK → document_versions.id, NULLABLE, INDEX
+Phiên bản hiện hành đang được sử dụng.
+folder_id
+BIGINT
+FK → folders.id, NULLABLE, INDEX
+Thư mục chứa tài liệu (mặc định là thư mục gốc).
+document_type
+VARCHAR(30)
+NOT NULL (ENUM), INDEX
+Loại tài liệu (PDF, WORD, EXCEL, IMAGE...).
+owner_id
+BIGINT
+FK → users.id, NULLABLE, INDEX
+Chủ sở hữu tài liệu; NULL = tài liệu dùng chung.
+department_id
+BIGINT
+FK → departments.id, NULLABLE, INDEX
+Phòng ban sở hữu tài liệu.
+status
+VARCHAR(20)
+NOT NULL (ENUM), DEFAULT 'ACTIVE', INDEX
+Trạng thái: ACTIVE, DELETED...
+created_at
+DATETIME
+NOT NULL, INDEX
+Thời điểm tạo tài liệu.
+updated_at
+DATETIME
+NULLABLE
+Thời điểm cập nhật gần nhất.
+deleted_at
+DATETIME
+NULLABLE
+Thời điểm bị xóa mềm.
+deleted_by
+BIGINT
+FK → users.id, NULLABLE
+Người thực hiện thao tác xóa.
+3.4.2 Bảng Users
+Bảng 3.2. Bảng người dùng
+Tên thuộc tính
+Kiểu dữ liệu
+Thuộc tính kèm
+Mô tả
+id
+BIGINT
+PK, AUTO_INCREMENT, NOT NULL
+Định danh duy nhất của người dùng.
+username
+VARCHAR(100)
+NOT NULL, UNIQUE
+Tên đăng nhập, dùng để xác thực.
+email
+VARCHAR(255)
+NOT NULL, UNIQUE
+Địa chỉ email của người dùng.
+full_name
+VARCHAR(255)
+NOT NULL
+Họ và tên đầy đủ.
+password
+VARCHAR(255)
+NOT NULL
+Mật khẩu đã được mã hóa (hash).
+role
+VARCHAR(20)
+NOT NULL (ENUM)
+Vai trò người dùng: ADMIN, SUPERVISOR, USER...
+department_id
+BIGINT
+FK → departments.id, NULLABLE
+Phòng ban trực thuộc; NULL với user cũ hoặc ADMIN không thuộc phòng ban.
+enabled
+BOOLEAN
+NOT NULL, DEFAULT TRUE
+Trạng thái tài khoản: kích hoạt hay bị khóa.
+created_at
+DATETIME
+NOT NULL, AUTO (CreationTimestamp)
+Thời điểm tài khoản được tạo.
+3.4.3 Bảng Thư Mục
+Bảng 3.3. Bảng thư mục
+Tên thuộc tính
+Kiểu dữ liệu
+Thuộc tính kèm
+Mô tả
+id
+BIGINT
+PK, AUTO_INCREMENT, NOT NULL
+Định danh duy nhất của thư mục.
+name
+VARCHAR(255)
+NOT NULL
+Tên thư mục.
+parent_id
+BIGINT
+FK → folders.id, NULLABLE, INDEX
+Thư mục cha; NULL chỉ dành cho thư mục gốc (root).
+owner_id
+BIGINT
+FK → users.id, NULLABLE, INDEX
+Chủ sở hữu; NULL = thư mục dùng chung.
+department_id
+BIGINT
+FK → departments.id, NULLABLE, INDEX
+Phòng ban sở hữu thư mục.
+status
+VARCHAR(20)
+NOT NULL (ENUM), DEFAULT 'ACTIVE', INDEX
+Trạng thái: ACTIVE, DELETED...
+created_at
+DATETIME
+NOT NULL, INDEX
+Thời điểm tạo thư mục.
+updated_at
+DATETIME
+NULLABLE
+Thời điểm cập nhật gần nhất.
+deleted_at
+DATETIME
+NULLABLE
+Thời điểm bị xóa mềm.
+deleted_by
+BIGINT
+FK → users.id, NULLABLE
+Người thực hiện thao tác xóa.
+Tổ chức tài liệu theo cấu trúc cây thư mục (self-reference qua parent_id).
+3.4.4 Bảng Folder
+Bảng 3.4. Bảng lưu trữ file
+Tên thuộc tính
+Kiểu dữ liệu
+Thuộc tính kèm
+Mô tả
+id
+BIGINT
+PK, AUTO_INCREMENT, NOT NULL
+Định danh duy nhất của file vật lý.
+preview_file_id
+BIGINT
+FK → files.id (self), NULLABLE
+Liên kết tới file ảnh preview/thumbnail tương ứng.
+original_filename
+VARCHAR(500)
+NOT NULL
+Tên file gốc do người dùng tải lên.
+stored_filename
+VARCHAR(500)
+NOT NULL
+Tên file được lưu trên hệ thống lưu trữ (đã đổi tên tránh trùng).
+storage_provider
+VARCHAR(50)
+NOT NULL
+Nhà cung cấp lưu trữ (vd: MINIO, S3...).
+bucket_name
+VARCHAR(255)
+NULLABLE
+Tên bucket lưu trữ file.
+object_key
+VARCHAR(1000)
+NOT NULL, INDEX
+Khóa định danh object trong bucket (đường dẫn lưu trữ).
+mime_type
+VARCHAR(255)
+NULLABLE
+Loại MIME của file (application/pdf, image/png...).
+extension
+VARCHAR(50)
+NULLABLE
+Phần mở rộng của file (.pdf, .docx...).
+file_size
+BIGINT
+NULLABLE
+Dung lượng file tính bằng byte.
+checksum
+VARCHAR(255)
+NULLABLE, INDEX
+Mã băm (checksum) dùng để kiểm tra toàn vẹn / trùng lặp file.
+created_at
+DATETIME
+NOT NULL, AUTO
+Thời điểm file được lưu trữ.
+3.4.5 Bảng AI Usage
+Bảng 3.5. Bảng log sử dụng AI
+Tên thuộc tính
+Kiểu dữ liệu
+Thuộc tính kèm
+Mô tả
+id
+BIGINT
+PK, AUTO_INCREMENT, NOT NULL
+Định danh duy nhất của bản ghi log.
+user_id
+BIGINT
+NULLABLE, INDEX
+Người dùng thực hiện request; NULL nếu log phát sinh từ tiến trình nền.
+department_id
+BIGINT
+NULLABLE, INDEX
+Snapshot phòng ban tại thời điểm gọi (không đổi ngược khi user chuyển phòng ban).
+ai_conversation_id
+BIGINT
+NULLABLE
+Cuộc hội thoại AI liên quan.
+ai_message_id
+BIGINT
+NULLABLE
+Tin nhắn AI liên quan.
+generation_id
+BIGINT
+NULLABLE
+Bản ghi sinh nội dung (generation) liên quan.
+conversation_type
+VARCHAR(50)
+NOT NULL (ENUM), INDEX
+Loại hội thoại/tác vụ AI (CHAT, GENERATION...).
+model
+VARCHAR(100)
+NOT NULL
+Tên model AI được sử dụng.
+input_tokens
+INT
+NOT NULL
+Số token đầu vào.
+output_tokens
+INT
+NOT NULL
+Số token đầu ra.
+total_tokens
+INT
+NOT NULL
+Tổng số token sử dụng.
+estimated_cost
+DECIMAL(12,6)
+NOT NULL, DEFAULT 0
+Chi phí ước tính cho request.
+status
+VARCHAR(20)
+NOT NULL (ENUM), INDEX
+Trạng thái xử lý: SUCCESS, FAILED...
+error_message
+TEXT
+NULLABLE
+Thông báo lỗi (nếu có).
+created_at
+DATETIME
+NOT NULL, AUTO, INDEX
+Thời điểm phát sinh log.
+3.4.6 Bảng Department
+Bảng 3.6. Bảng phòng ban (bảng: departments)
+Tên thuộc tính
+Kiểu dữ liệu
+Thuộc tính kèm
+Mô tả
+id
+BIGINT
+PK, AUTO_INCREMENT, NOT NULL
+Định danh duy nhất của phòng ban.
+name
+VARCHAR(255)
+NOT NULL, UNIQUE
+Tên phòng ban.
+description
+TEXT
+NULLABLE
+Mô tả phòng ban.
+manager_id
+BIGINT
+FK → users.id, NULLABLE, INDEX
+Trưởng phòng ban; phải là thành viên của chính phòng ban này.
+created_at
+DATETIME
+NOT NULL, INDEX
+Thời điểm tạo phòng ban.
+updated_at
+DATETIME
+NULLABLE
+Thời điểm cập nhật gần nhất.
+3.4.7 Bảng Generation
+Bảng 3.7. Bảng lượt sinh nội dung (bảng: generations)
+Tên thuộc tính
+Kiểu dữ liệu
+Thuộc tính kèm
+Mô tả
+id
+BIGINT
+PK, AUTO_INCREMENT, NOT NULL
+Định danh duy nhất của lượt sinh nội dung.
+ai_conversation_id
+BIGINT
+FK → ai_conversations.id, NOT NULL, INDEX
+Hội thoại chứa lượt generation này.
+generated_content_id
+BIGINT
+FK → generated_content.id, NULLABLE, UNIQUE, INDEX
+Nội dung đã sinh tương ứng (Generation sở hữu FK này).
+generated_type
+VARCHAR(255)
+NOT NULL (ENUM)
+Loại nội dung: EMAIL, REPORT, MEETING_MINUTES, SUMMARY, FORM.
+title
+VARCHAR(500)
+NULLABLE
+Tiêu đề (hiện chỉ lưu DB, chưa được sử dụng ở nơi khác).
+user_prompt
+TEXT
+NULLABLE
+Prompt/yêu cầu gốc của người dùng.
+input_data
+JSONB
+NULLABLE
+Toàn bộ dữ liệu form đầu vào.
+status
+VARCHAR(255)
+NOT NULL (ENUM), DEFAULT 'PENDING', INDEX
+Trạng thái: PENDING, RUNNING, COMPLETED, CANCELLED, FAILED.
+error_message
+TEXT
+NULLABLE
+Thông báo lỗi (nếu FAILED).
+created_at
+DATETIME
+NOT NULL
+Thời điểm tạo.
+updated_at
+DATETIME
+NULLABLE
+Thời điểm cập nhật gần nhất.
+deleted
+BOOLEAN
+NOT NULL, DEFAULT FALSE
+Cờ xoá mềm.
+deleted_at
+DATETIME
+NULLABLE
+Thời điểm bị xoá mềm.
+3.4.8 Bảng Generated Content
+Bảng 3.8. Bảng nội dung đã sinh (bảng: generated_content)
+Tên thuộc tính
+Kiểu dữ liệu
+Thuộc tính kèm
+Mô tả
+id
+BIGINT
+PK, AUTO_INCREMENT, NOT NULL
+Định danh duy nhất của nội dung đã sinh.
+generated_type
+VARCHAR(50)
+NOT NULL (ENUM), INDEX
+Loại nội dung: EMAIL, REPORT, MEETING_MINUTES, FORM, SUMMARY.
+title
+VARCHAR(500)
+NOT NULL
+Tiêu đề nội dung đã sinh.
+content
+TEXT
+NOT NULL
+Nội dung đầy đủ do AI sinh ra.
+created_at
+DATETIME
+NOT NULL
+Thời điểm tạo.
+updated_at
+DATETIME
+NULLABLE
+Thời điểm cập nhật gần nhất.
+Generation sở hữu khoá ngoại tới GeneratedContent (quan hệ 1-1); bảng generated_content không lưu ngược lại ai_conversation_id hay generation_id.
+3.4.9 Bảng Conversation Memory
+Bảng 3.9. Bảng trí nhớ cuộc trò chuyện (bảng: conversation_memory)
+Tên thuộc tính
+Kiểu dữ liệu
+Thuộc tính kèm
+Mô tả
+id
+BIGINT
+PK, AUTO_INCREMENT, NOT NULL
+Định danh duy nhất của bản ghi bộ nhớ hội thoại.
+ai_conversation_id
+BIGINT
+FK, UNIQUE, NOT NULL
+Khóa ngoại tham chiếu đến hội thoại AI tương ứng. Mỗi hội thoại chỉ có một bản ghi ConversationMemory.
+summarized_context
+TEXT
+NULLABLE
+Phần lịch sử hội thoại cũ đã được LLM nén/tóm tắt để tiết kiệm context window.
+pending_context
+TEXT
+NULLABLE
+Các lượt hội thoại mới phát sinh nhưng chưa được LLM nén vào summarized_context.
+context_character_count
+INT
+NOT NULL, DEFAULT 0
+Tổng số ký tự hiện tại của context được quản lý trong bộ nhớ hội thoại.
+created_at
+DATETIME
+NOT NULL
+Thời điểm bản ghi bộ nhớ hội thoại được tạo.
+updated_at
+DATETIME
+NULLABLE
+Thời điểm bản ghi bộ nhớ hội thoại được cập nhật gần nhất.
+Báo cáo TTTN Đại học				            CHƯƠNG 3: PHÂN TÍCH THIẾT KẾ HỆ THỐNG
+Nhóm_C02	1
+3.4.10. Bảng RolePermission
+Bảng 3.10. Bảng gán permission cho role (bảng: role_permission)
+Tên thuộc tính
+Kiểu dữ liệu
+Thuộc tính kèm
+Mô tả
+id
+BIGINT
+PK, AUTO_INCREMENT, NOT NULL
+Định danh duy nhất của bản ghi phân quyền.
+role
+VARCHAR(30)
+NOT NULL (ENUM), INDEX
+Vai trò được gán quyền: ADMIN, MANAGER, EMPLOYEE, SUPERVISOR.
+permission
+VARCHAR(50)
+NOT NULL (ENUM)
+Quyền được gán cho vai trò, thuộc catalog Permission của hệ thống.
+3.4.11. Bảng RefreshToken
+Bảng 3.11. Bảng lưu refresh token (bảng: refresh_token)
+Tên thuộc tính
+Kiểu dữ liệu
+Thuộc tính kèm
+Mô tả
+id
+UUID
+PK, DEFAULT UUID, NOT NULL
+Định danh duy nhất của refresh token.
+jti
+VARCHAR(255)
+NOT NULL, UNIQUE, INDEX
+JWT ID (jti) dùng để định danh refresh token.
+token_hash
+VARCHAR(512)
+NOT NULL, UNIQUE
+Giá trị băm của refresh token; hệ thống không lưu token gốc.
+user_id
+BIGINT
+FK → users(id), NOT NULL, INDEX
+Người dùng sở hữu refresh token.
+expires_at
+TIMESTAMP
+NOT NULL
+Thời điểm refresh token hết hạn.
+revoked
+BOOLEAN
+NOT NULL, DEFAULT FALSE
+Cho biết refresh token đã bị thu hồi hay chưa.
+created_at
+TIMESTAMP
+NOT NULL
+Thời điểm tạo refresh token.
+3.4.11. Bảng AIConversation
+Bảng 3.12. Bảng lưu cuộc hội thoại AI (bảng: ai_conversations)
+Tên thuộc tính
+Kiểu dữ liệu
+Thuộc tính kèm
+Mô tả
+id
+BIGINT
+PK, AUTO_INCREMENT, NOT NULL
+Định danh duy nhất của hội thoại.
+title
+VARCHAR(255)
+NOT NULL
+Tiêu đề hội thoại.
+user_id
+BIGINT
+FK → users(id), NULLABLE
+Người dùng sở hữu hội thoại.
+conversation_type
+VARCHAR(50)
+NOT NULL (ENUM), INDEX
+Loại hội thoại: EMAIL_GENERATION, REPORT_GENERATION, MEETING_MINUTES_GENERATION, SUMMARY_GENERATION, FORM_GENERATION, DOCUMENT_QA, SEMANTIC_SEARCH, DOCUMENT_INDEXING.
+status
+VARCHAR(20)
+NOT NULL (ENUM), INDEX
+Trạng thái hội thoại: ACTIVE hoặc DELETED.
+created_at
+DATETIME
+NOT NULL
+Thời điểm tạo hội thoại.
+updated_at
+DATETIME
+NULLABLE
+Thời điểm cập nhật gần nhất.
+deleted_at
+DATETIME
+NULLABLE
+Thời điểm hội thoại được xóa mềm.
+3.4.11. Bảng AIConversationDocument
+Bảng 3.13. Bảng lưu tài liệu thuộc cuộc hội thoại (bảng: ai_conversation_documents)
+Tên thuộc tính
+Kiểu dữ liệu
+Thuộc tính kèm
+Mô tả
+id
+BIGINT
+PK, AUTO_INCREMENT, NOT NULL
+Định danh duy nhất của bản ghi liên kết.
+ai_conversation_id
+BIGINT
+FK → ai_conversations(id), NOT NULL, INDEX
+Hội thoại được đính kèm tài liệu.
+document_version_id
+BIGINT
+FK → document_versions(id), NOT NULL, INDEX
+Phiên bản tài liệu được đính kèm vào hội thoại.
+created_at
+DATETIME
+NOT NULL
+Thời điểm tài liệu được đính kèm.
+3.4.11. Bảng AIMessage
+Bảng 3.14. Bảng lưu lịch sử trò chuyện (bảng: ai_messages)
+Tên thuộc tính
+Kiểu dữ liệu
+Thuộc tính kèm
+Mô tả
+id
+BIGINT
+PK, AUTO_INCREMENT, NOT NULL
+Định danh duy nhất của tin nhắn.
+ai_conversation_id
+BIGINT
+FK → ai_conversations(id), NOT NULL, INDEX
+Hội thoại chứa tin nhắn.
+role
+VARCHAR(20)
+NOT NULL (ENUM), INDEX
+Vai trò của tin nhắn: USER, ASSISTANT hoặc SYSTEM.
+content
+TEXT
+NOT NULL
+Nội dung đầy đủ của tin nhắn.
+created_at
+DATETIME
+NOT NULL
+Thời điểm tạo tin nhắn.
+3.4.12. Bảng AIMessageSource
+Bảng 3.15. Bảng lưu các chunk dùng cho message cụ thể (bảng: ai_message_sources)
+Tên thuộc tính
+Kiểu dữ liệu
+Thuộc tính kèm
+Mô tả
+id
+BIGINT
+PK, AUTO_INCREMENT, NOT NULL
+Định danh duy nhất của nguồn trích dẫn.
+ai_message_id
+BIGINT
+FK → ai_messages(id), NOT NULL, INDEX
+Tin nhắn AI sử dụng nguồn trích dẫn.
+document_chunk_id
+BIGINT
+FK → document_chunks(id), NOT NULL, INDEX
+Chunk tài liệu được sử dụng làm nguồn.
+created_at
+DATETIME
+NOT NULL
+Thời điểm tạo bản ghi nguồn.
+similarity_score
+DOUBLE
+NULLABLE
+Điểm tương đồng giữa truy vấn và chunk được retrieve.
+document_version_id
+BIGINT
+NOT NULL, INDEX
+ID phiên bản tài liệu chứa chunk được retrieve; lưu dạng denormalized.
+chunk_id
+BIGINT
+NOT NULL
+ID chunk được retrieve; lưu dạng denormalized.
+score
+DOUBLE
+NULLABLE
+Điểm số retrieve của nguồn.
+Hình 3.32. Sơ đồ ERD tổng thể cơ sở dữ liệu
+Báo cáo TTTN Đại học	                        		            CHƯƠNG 3: PHÂN TÍCH THIẾT KẾ HỆ THỐNG
+CHƯƠNG 4: TRIỂN KHAI HỆ THỐNG
+4.1 Giao diện Đăng nhập
+Hình 4.1. Giao diện Đăng nhập
+Mô tả: Nhập username và mật khẩu để vào hệ thống; có link sang trang đăng ký nếu chưa có tài khoản.
+4.2 Giao diện quản lí tài liệu
+Gồm semantic search
+Hình 4.2. Giao diện quản lý tài liệu
+Mô tả: Duyệt tài liệu theo cây thư mục (breadcrumb), upload nhiều file cùng lúc, tạo/di chuyển/xoá thư mục. Có thanh tìm kiếm ngay trên màn hình này với 2 chế độ — tìm theo từ khoá tên file hoặc tìm kiếm ngữ nghĩa (semantic search) theo ý nghĩa nội dung, quét trên toàn bộ thư mục thay vì chỉ thư mục hiện tại.
+4.3 Giao diện Ai Assistant
+Write Email:
+Hình 4.3. Giao diện AI Assistant (1/4)
+Write Report:
+Hình 4.4. Giao diện AI Assistant (2/4)
+Summary:
+Hình 4.5. Giao diện AI Assistant (3/4)
+Mô tả chung cho 3 giao diện tạo sinh: Nhập yêu cầu tạo nội dung theo từng loại (chủ đề, tông giọng, người nhận... với email; tiêu đề, khoảng thời gian, hướng dẫn... với report/summary), có thể đính kèm tài liệu nguồn để AI dựa vào đó sinh nội dung — riêng Report và Summary bắt buộc phải đính kèm ít nhất 1 tài liệu, Email thì không bắt buộc.
+Document QA:
+Hình 4.6. Giao diện AI Assistant (4/4)
+Mô tả: Trước khi hỏi, người dùng phải đính kèm ít nhất 1 tài liệu (chọn qua trình duyệt thư mục trong modal, hoặc chọn sẵn từ trang Quản lý tài liệu rồi chuyển thẳng vào đây), ô chat sẽ bị khoá cho đến khi có tài liệu đính kèm, sau đó AI trả lời dựa trên nội dung tài liệu đã chọn.
+4.4 Giao diện admin
+Quản lí tài khoản:
+Hình 4.7. Giao diện Admin (1/3)
+Mô tả: Xem danh sách người dùng có tìm kiếm/lọc theo phòng ban, vai trò, trạng thái; tạo tài khoản mới, đổi phòng ban/vai trò trực tiếp trên bảng, và bật/tắt tài khoản.
+Quản lí Ai Usage:
+Hình 4.8. Giao diện Admin (2/3)
+Mô tả: Xem nhật ký sử dụng AI toàn hệ thống, lọc theo khoảng thời gian, loại hội thoại, model AI và trạng thái.
+Quản lí Document:
+Hình 4.9. Giao diện Admin (3/3)
+Mô tả: Xem toàn bộ tài liệu của mọi người dùng trong hệ thống (dạng danh sách phẳng, không theo thư mục), lọc theo từ khoá/phòng ban/chủ sở hữu; thao tác được: xem/quản lý chia sẻ, tải về, xoá vào thùng rác.
+Báo cáo TTTN Đại học	                        				 CHƯƠNG 4: TRIỂN KHAI HỆ THỐNG
+CHƯƠNG 5: KIỂM THỬ VÀ ĐÁNH GIÁ HỆ THỐNG
+5.1. Tổng quan về kiểm thử
+5.1.1. Mục tiêu kiểm thử
+Kiểm thử hệ thống nhằm xác nhận các chức năng đã được phân tích, thiết kế ở Chương 3 và triển khai ở Chương 4 hoạt động đúng theo yêu cầu nghiệp vụ. Mỗi chức năng được kiểm tra với dữ liệu hợp lệ, dữ liệu không hợp lệ, các giá trị biên và các trường hợp lỗi (thiếu quyền, không tìm thấy dữ liệu, lỗi từ dịch vụ bên ngoài). Kết quả được ghi nhận dưới dạng các bảng test case gồm dữ liệu đầu vào, kết quả mong đợi, kết quả thực tế, số lượng test và trạng thái.
+5.1.2. Phạm vi kiểm thử
+Phạm vi kiểm thử gồm 17 nhóm chức năng, chia thành hai khối:
+· Khối quản lý tài liệu: Quản lý tài liệu và hạ tầng xử lý (mục 5.2.1 đến 5.2.10): upload và quản lý tài liệu, phân quyền ABAC/RBAC, mapping DTO, repository và cơ sở dữ liệu, workflow end-to-end, lưu trữ MinIO, xử lý tài liệu (trích xuất, chia đoạn, điều phối), embedding và vector store, tìm kiếm ngữ nghĩa, quản trị.
+· Khối module AI: Thống kê sử dụng AI, hội thoại AI, bộ nhớ hội thoại, chat (gửi tin nhắn, nhận diện ý định), LLM và prompt, sinh nội dung (email, báo cáo, tóm tắt, biểu mẫu), hỏi đáp tài liệu và tìm kiếm (mục 5.2.11 đến 5.2.17).
+5.1.3. Công cụ kiểm thử
+Các test được viết bằng JUnit 5 và Mockito, chạy qua Maven (Surefire cho unit test, Failsafe cho integration test). Các integration test của module AI khởi động toàn bộ ứng dụng Spring Boot, gọi API bằng MockMvc cùng Spring Security Test và dùng PostgreSQL thật chạy trong Docker thông qua Testcontainers, schema được tạo bằng Flyway như môi trường chạy thật. Để kết quả ổn định và không phát sinh chi phí, Qdrant được thay bằng mock và mô hình ngôn ngữ (Gemini) được thay bằng ChatModel giả luôn trả về nội dung cố định. Một số nhóm kiểm thử (mục 5.2.4, 5.2.5, 5.2.6 và 5.2.8) chạy với PostgreSQL, MinIO và Qdrant thật theo mô tả trong từng bảng.
+5.2. Kết quả kiểm thử
+Kết quả kiểm thử chi tiết được trình bày theo từng nhóm chức năng trong các Bảng 5.1 đến 5.17; Bảng 5.18 tổng hợp kết quả toàn bộ các nhóm. Trong các bảng, cột "Số lượng test" là số lần chạy test thực tế ứng với mỗi test case (đã tính cả các trường hợp tham số hóa).
+5.2.1. Upload & quản lý tài liệu
+Bảng 5.1. Kết quả kiểm thử Upload & quản lý tài liệu
+Test Case ID
+Chức năng
+Dữ liệu đầu vào
+Kết quả mong đợi
+Kết quả thực tế
+Số lượng test
+Status
+TC_DOC_01
+Upload 1 file hợp lệ
+PDF/DOCX/TXT + metadata
+Lưu file, document, version; trả 2xx
+Lưu đủ, API trả danh sách
+3
+PASS
+TC_DOC_02
+Upload vào folder
+folderId hợp lệ
+Document gán đúng folder
+Đúng
+2
+PASS
+TC_DOC_03
+Giới hạn số file
+11 file / đúng 10 file
+11 → lỗi; 10 → chấp nhận
+Đúng
+2
+PASS
+TC_DOC_04
+Danh sách file rỗng
+null / []
+Lỗi validate
+Ném BusinessException
+2
+PASS
+TC_DOC_05
+File không hợp lệ
+File null / 0 byte
+Lỗi, không gọi storage
+Ném lỗi, storage 0 lần
+3
+PASS
+TC_DOC_06
+Giới hạn dung lượng
+50MB+1 / đúng 50MB
+Vượt → lỗi; đúng → chấp nhận
+Đúng
+2
+PASS
+TC_DOC_07
+Loại file
+zip/exe
+Từ chối
+Ném lỗi
+1
+PASS
+TC_DOC_08
+Content type thiếu
+contentType = null
+Lý tưởng: lỗi validate
+NPE (lỗi production đã ghi nhận)
+1
+PASS
+TC_DOC_09
+Metadata upload
+Thiếu / rỗng / lệch số file / khớp
+Lỗi trước khi upload; khớp → chấp nhận
+Đúng
+5
+PASS
+TC_DOC_10
+Title & loại tài liệu
+Blank title, thiếu type, request null
+Lỗi validate
+Ném lỗi
+5
+PASS
+TC_DOC_11
+Thiếu quyền tạo
+User không có CREATE
+PermissionDenied, không upload
+Ném lỗi, 0 upload
+1
+PASS
+TC_DOC_12
+Tạo version mới
+Document có version 1
+Version 2 thành current, 1 event
+Đúng
+3
+PASS
+TC_DOC_13
+Tính số version
+Chưa có / max = 4
+1 / 5
+Đúng
+2
+PASS
+TC_DOC_14
+Validate version request
+Title rỗng, changeNote 256, title 256
+Lỗi validate
+Ném lỗi
+5
+PASS
+TC_DOC_15
+Version không hợp lệ
+Document DELETED / không tồn tại / thiếu quyền
+Từ chối
+Ném lỗi đúng loại
+4
+PASS
+TC_DOC_16
+Tải version
+Version cũ / của document khác / không tồn tại
+Trả đúng resource; còn lại 404
+Đúng
+4
+PASS
+TC_DOC_17
+Thiếu storage metadata
+Thiếu file/objectKey/size
+StorageException đúng ErrorCode
+Đúng
+5
+PASS
+TC_DOC_18
+Cập nhật metadata
+1 field / field null / document DELETED
+Chỉ đổi field có giá trị
+Đúng
+6
+PASS
+TC_DOC_19
+Di chuyển & check title
+folderId mới, title trùng
+Đổi folder; trả exists
+Đúng
+4
+PASS
+TC_DOC_20
+Danh sách tài liệu
+EMPLOYEE / ADMIN / sort sai
+Scope giới hạn / không giới hạn / lỗi
+Đúng
+4
+PASS
+TC_DOC_21
+Validate filter
+Keyword 255/256, date range, size range
+Biên hợp lệ, vượt → lỗi
+Đúng
+8
+PASS
+TC_DOC_22
+Chi tiết tài liệu
+ID hợp lệ / không tồn tại
+Đủ info + history / 404
+Đúng
+3
+PASS
+TC_DOC_23
+Xoá mềm
+Document ACTIVE / đã xoá / không tồn tại
+204, giữ file; còn lại lỗi
+Đúng
+4
+PASS
+TC_DOC_24
+Khôi phục
+Document DELETED / ACTIVE
+ACTIVE + xoá audit / lỗi
+Đúng
+7
+PASS
+TC_DOC_25
+Validate ID
+documentId 0, âm, null; versionId null
+Lỗi validate
+Ném lỗi
+4
+PASS
+TC_DOC_26
+Resolve media type
+application/pdf / null / sai
+Trả đúng / fallback octet-stream
+Đúng
+2
+PASS
+TC_DOC_27
+Load resource xử lý
+Version có file / không file / doc DELETED
+Trả resource / lỗi
+Đúng
+3
+PASS
+5.2.2. Phân quyền (ABAC/RBAC)
+Bảng 5.2. Kết quả kiểm thử Phân quyền (ABAC)
+Test Case ID
+Chức năng
+Dữ liệu đầu vào
+Kết quả mong đợi
+Kết quả thực tế
+Số lượng test
+Status
+TC_AUTH_01
+Access scope theo role
+ADMIN, SUPERVISOR, MANAGER, EMPLOYEE
+Admin/Supervisor không giới hạn; còn lại giới hạn theo user/department/share
+Đúng
+4
+PASS
+TC_AUTH_02
+Quyền đọc
+Owner, share explicit, cùng department, khác department, legacy, thiếu READ
+Cho phép đúng 4 trường hợp, từ chối 2
+Đúng
+8
+PASS
+TC_AUTH_03
+Quyền sửa
+Owner, EMPLOYEE, MANAGER, SUPERVISOR, ADMIN, không owner
+Chỉ owner/manager cùng dept/admin; supervisor & khác dept bị từ chối
+Đúng
+8
+PASS
+TC_AUTH_04
+Quyền tạo
+Có / không CREATE
+Cho phép / từ chối
+Đúng
+1
+PASS
+TC_AUTH_05
+require* & lọc ID
+Thiếu READ/UPDATE/DELETE/MANAGE_ACCESS/DOWNLOAD
+Ném đúng loại lỗi; lọc đúng tập ID đọc được
+Đúng
+11
+PASS
+TC_AUTH_06
+Ma trận ABAC đặc tả
+4 role × thao tác × phạm vi
+Khớp bảng permission (test có sẵn)
+Đúng
+9
+PASS
+5.2.3. Mapping DTO
+Bảng 5.3. Kết quả kiểm thử Mapping DTO
+Test Case ID
+Chức năng
+Dữ liệu đầu vào
+Kết quả mong đợi
+Kết quả thực tế
+Số lượng test
+Status
+TC_MAP_01
+Map response tài liệu
+Document/version đầy đủ
+Upload, version, restore, metadata, move, download, detail, history đúng field
+Đúng
+12
+PASS
+TC_MAP_02
+Trường hợp biên
+Owner null, thiếu size, media type sai, projection
+Không NPE, fallback octet-stream, đủ field list
+Đúng
+4
+PASS
+5.2.4. Repository / DB (
+Bảng 5.4. Kết quả kiểm thử Repository / DB
+Test Case ID
+Chức năng
+Dữ liệu đầu vào
+Kết quả mong đợi
+Kết quả thực tế
+Số lượng test
+Status
+TC_DB_01
+Scope null
+Query với scope = null
+Fail-fast, không trả toàn bộ dữ liệu
+Ném lỗi
+7
+PASS
+TC_DB_02
+Lọc theo ABAC
+Owner, share, cùng department, legacy
+Chỉ trả document được phép
+Đúng
+5
+PASS
+TC_DB_03
+Lọc theo thuộc tính
+Keyword/type/extension/size/status/owner/department/date
+Đúng tập kết quả
+Đúng
+7
+PASS
+TC_DB_04
+Sort & phân trang
+newest/oldest, page/size
+Đúng thứ tự, totalElements đúng
+Đúng
+3
+PASS
+TC_DB_05
+Truy vấn document
+Folder, status, ids, đếm, thùng rác
+Đúng bản ghi, currentVersion nhất quán
+Đúng
+9
+PASS
+TC_DB_06
+Bảng access share
+Trùng cặp (doc,user), xoá, search
+Vi phạm unique; xoá đúng; search đúng filter
+Đúng
+8
+PASS
+TC_DB_07
+Bảng chunk
+Nhiều chunk, trùng index
+Sort theo index; unique (version,index)
+Đúng
+5
+PASS
+TC_DB_08
+Bảng text
+Text 20k dòng, 2 text/version
+Lưu nguyên vẹn; chặn bản ghi thứ 2
+Đúng
+5
+PASS
+TC_DB_09
+Bảng version
+0/3 version, status FAILED
+Đếm đúng, lấy mới nhất, persist status
+Đúng
+5
+PASS
+5.2.5. Workflow Upload File (PostgreSQL + MinIO + Qdrant)
+Bảng 5.5. Kết quả kiểm thử Workflow Upload File(PostgreSQL + MinIO + Qdrant)
+Test Case ID
+Chức năng
+Dữ liệu đầu vào
+Kết quả mong đợi
+Kết quả thực tế
+Số lượng test
+Status
+TC_WF_01
+Upload → xử lý async
+File PDF thật
+Metadata lưu, version READY, có chunk + vector, mỗi file 1 object key
+Đúng
+2
+PASS
+TC_WF_02
+Quản lý version
+Upload v2, sửa metadata, upload cho doc đã xoá
+v2 thành current; metadata không tạo version; doc xoá bị từ chối
+Đúng
+3
+PASS
+TC_WF_03
+Tìm kiếm & thùng rác
+Search doc đã xử lý / đã xoá; xoá rồi restore
+Tìm thấy; loại doc đã xoá; restore về ACTIVE, object còn
+Đúng
+4
+PASS
+5.2.6. Storage MinIO
+Bảng 5.6. Kết quả kiểm thử nhóm Storage MinIO
+Test Case ID
+Chức năng
+Dữ liệu đầu vào
+Kết quả mong đợi
+Kết quả thực tế
+Số lượng test
+Status
+TC_STO_01
+Upload/download
+File nhị phân thật
+Byte giống hệt; 2 file cùng nội dung → 2 key khác nhau
+Đúng
+6
+PASS
+TC_STO_02
+Dữ liệu không hợp lệ
+File null / 0 byte
+Từ chối, không gọi storage
+Ném lỗi, 0 request
+3
+PASS
+TC_STO_03
+Dịch lỗi hạ tầng
+Object không tồn tại, mất kết nối
+StorageException
+Đúng
+4
+PASS
+TC_STO_04
+Đọc & metadata
+Object tồn tại, filename null/file./không dấu chấm
+Trả Resource; extension null an toàn
+Đúng
+6
+PASS
+5.2.7. Xử lý tài liệu (extraction / chunking / orchestration)
+Bảng 5.7. Kết quả kiểm thử Xử lý tài liệu (extraction / chunking / orchestration)
+Test Case ID
+Chức năng
+Dữ liệu đầu vào
+Kết quả mong đợi
+Kết quả thực tế
+Số lượng test
+Status
+TC_PRC_01
+Chunking theo heading
+Đoạn dưới heading lồng 1–4 cấp
+Breadcrumb đúng, giới hạn 3 cấp, reset khi đổi cha
+Đúng
+5
+PASS
+TC_PRC_02
+Chunking theo page
+Nhiều page, đoạn > 1000 ký tự
+Nhóm theo page, tách đoạn dài, chunkIndex liên tục, offset đúng
+Đúng
+5
+PASS
+TC_PRC_03
+Chunking spreadsheet
+Sheet chỉ header, row > 1000, nhiều sheet
+Header lặp lại mỗi chunk, index liên tục
+Đúng
+7
+PASS
+TC_PRC_04
+Sliding window
+Text 5k/10k, chunk size + overlap 200
+Không mất ký tự, overlap đúng
+Đúng
+7
+PASS
+TC_PRC_05
+Chọn & gọi strategy
+Extension pdf/xlsx/PDF/exe/null
+Định tuyến đúng, không bọc lỗi unsupported
+Đúng
+13
+PASS
+TC_PRC_06
+Trích xuất Tika
+Text, <p>, <h1..6>, div.page, thẻ inline, lỗi IO
+Gom đúng paragraph/heading/page, trim, dịch lỗi
+Đúng
+14
+PASS
+TC_PRC_07
+Trích xuất Excel & điều phối extractor
+Workbook 2 sheet, 3 MIME, MIME lạ/null
+Đúng sheet→page, bỏ ô rỗng, delegate đúng, lỗi đúng
+Đúng
+22
+PASS
+TC_PRC_08
+Orchestration & worker
+Version PENDING/READY/lỗi ở từng bước, batch 3 event
+READY khi thành công; FAILED + failed step khi lỗi; worker nuốt lỗi, retry propagate
+Đúng
+25
+PASS
+5.2.8. Embedding & Vector store
+Bảng 5.8. Kết quả kiểm thử Embedding & Vector store
+Test Case ID
+Chức năng
+Dữ liệu đầu vào
+Kết quả mong đợi
+Kết quả thực tế
+Số lượng test
+Status
+TC_VEC_01
+Sinh embedding
+Text null/blank/hợp lệ
+Lỗi trước khi gọi model; map vector + token usage
+Đúng
+5
+PASS
+TC_VEC_02
+Lỗi & cấu hình model
+Model ném lỗi, properties
+Dịch lỗi nghiệp vụ, tạo bean đúng
+Đúng
+4
+PASS
+TC_VEC_03
+Validate point/request
+Thiếu id, vector rỗng, sai số chiều
+Lỗi trước khi gọi Qdrant
+Ném lỗi, 0 call
+10
+PASS
+TC_VEC_04
+Filter & payload
+Có/không documentId, value null
+Filter đúng; bỏ field null; decode sai kiểu → null
+Đúng
+5
+PASS
+TC_VEC_05
+Upsert/delete/search
+Point hợp lệ, Qdrant lỗi
+Gọi đúng collection, map hit, dịch lỗi
+Đúng
+13
+PASS
+TC_VEC_06
+Mapping & khởi tạo
+Payload 8 field, collection đã tồn tại
+Round-trip nguyên vẹn, tạo collection idempotent
+Đúng
+11
+PASS
+TC_VEC_07
+Qdrant thật
+Vector 8 chiều, filter, vector sai chiều
+Cosine similarity đúng, sort giảm dần, từ chối sai chiều
+Đúng
+10
+PASS
+5.2.9. Tìm kiếm ngữ nghĩa
+Bảng 5.9. Kết quả kiểm thử Tìm kiếm ngữ nghĩa
+Test Case ID
+Chức năng
+Dữ liệu đầu vào
+Kết quả mong đợi
+Kết quả thực tế
+Số lượng test
+Status
+TC_SRCH_01
+Validate request
+Request null, keyword 255/256, topK 0/1/50/51, documentId ≤ 0
+Biên hợp lệ, vượt → lỗi
+Đúng
+8
+PASS
+TC_SRCH_02
+topK & logging
+Không truyền topK; thành công; thất bại
+Mặc định đúng; lưu usage / lý do lỗi
+Đúng
+3
+PASS
+TC_SRCH_03
+Lọc kết quả
+Hit của doc DELETED, version cũ, không có quyền, không currentVersion, không hit
+Chỉ giữ hit hợp lệ, còn lại loại bỏ
+Đúng
+6
+PASS
+TC_SRCH_04
+Pipeline tìm kiếm
+Thiếu quyền, có documentId, embedding/search lỗi
+PermissionDenied; truyền filter; log FAILED + ném lại
+Đúng
+7
+PASS
+TC_SRCH_05
+Map kết quả & API
+Payload đủ field, nhiều hit, không hit
+Giữ thứ tự, map đủ field, API delegate đúng
+Đúng
+4
+PASS
+5.2.10. Admin
+Bảng 5.10. Kết quả kiểm thử Admin
+Test Case ID
+Chức năng
+Dữ liệu đầu vào
+Kết quả mong đợi
+Kết quả thực tế
+Số lượng test
+Status
+TC_ADM_01
+Danh sách thùng rác
+Không type / DOCUMENT / folder / keyword blank
+Gộp doc+folder; lọc đúng type (không phân biệt hoa/thường)
+Đúng
+5
+PASS
+TC_ADM_02
+Sắp xếp & phân trang trash
+Nhiều thời điểm xoá, page vượt tổng
+Mới nhất trước, null cuối, page rỗng khi vượt
+Đúng
+5
+PASS
+TC_ADM_03
+Quyền & API trash
+Thiếu DELETE; restore/delete qua API
+Từ chối, không query; 204 No Content
+Đúng
+5
+PASS
+TC_ADM_04
+Quản trị tài liệu
+List/detail/share/download/delete/restore
+Service delegate đúng, API trả đúng status
+Đúng
+12
+PASS
+5.2.11. AI Usage (thống kê sử dụng AI)
+Bảng 5.11. Kết quả kiểm thử AI Usage (thống kê sử dụng AI)
+Test Case ID
+Chức năng
+Dữ liệu đầu vào
+Kết quả mong đợi
+Kết quả thực tế
+Số lượng test
+Status
+TC_USG_01
+Validate request ghi log
+Request null; thiếu conversationType/status; model blank; token/cost âm; token/cost null hoặc 0
+Lỗi validate đúng loại; null/0 hợp lệ
+Đúng
+11
+PASS
+TC_USG_02
+Chuẩn hoá token & bộ lọc ngày
+Token null / có giá trị; tổng token có null; chỉ có fromDate
+null → 0; tổng coi null là 0; filter chỉ set fromDate
+Đúng
+7
+PASS
+TC_USG_03
+Tính tỉ lệ thành công
+0 request; số đếm hợp lệ; danh sách log rỗng / có log
+0% khi rỗng; đúng phần trăm
+Đúng
+6
+PASS
+TC_USG_04
+Validate filter & số ngày
+Filter null; from > to; from = to; model > 100 ký tự; days ngoài 1–90 / biên
+Lỗi ngoài biên, hợp lệ ở biên
+Đúng
+8
+PASS
+TC_USG_05
+Listener ghi log từ LangChain4j
+Chat thành công / lỗi; thiếu model name; embedding không có token usage; gọi ngoài usage context
+Log SUCCESS kèm token; FAILED kèm lỗi; dùng model của request; ước lượng token từ text; ngoài context không log
+Đúng
+5
+PASS
+TC_USG_06
+Ghi usage log (service)
+Không có userId; có userId; không ai đăng nhập; request không hợp lệ
+Gắn user hiện tại; giữ owner, không tra lại; vẫn publish event; request sai thì không publish
+Đúng
+4
+PASS
+TC_USG_07
+Lưu & truy vấn usage
+Event log; scope; summary; daily; danh sách model
+Map & lưu; áp scope trước khi query; thống kê hôm nay + 7 ngày; ngày thiếu dữ liệu trả dòng null; days sai thì không query; có quyền trả model, thiếu quyền → PermissionDenied
+Đúng
+7
+PASS
+TC_USG_08
+API usage (Postgres thật)
+Self/department scope; userId người khác; from > to; lọc date/model/status/type; summary; daily 3 ngày / days sai; models trùng; thiếu quyền; chưa đăng nhập
+Chỉ log được phép; from > to → 400; 3 dòng/ngày; model không trùng, đã sort; 403/401
+Đúng
+12
+PASS
+5.2.12. Hội thoại AI (Conversation)
+Bảng 5.12. Kết quả kiểm thử Hội thoại AI (Conversation)
+Test Case ID
+Chức năng
+Dữ liệu đầu vào
+Kết quả mong đợi
+Kết quả thực tế
+Số lượng test
+Status
+TC_CNV_01
+Validate tạo / đổi tên
+Request null; thiếu type; title blank / có title; id sai
+Title blank → đặt mặc định; lỗi đúng loại
+Đúng
+12
+PASS
+TC_CNV_02
+Validate đính kèm tài liệu
+Request null; versionIds rỗng; tài liệu đã xoá; version đã đính kèm
+Lỗi validate; DocumentDeleted; lọc bỏ version đã đính kèm
+Đúng
+9
+PASS
+TC_CNV_03
+Validate ID, limit, quyền sở hữu
+id null / ≤ 0; limit ngoài 1–100 / biên; owner / khác user / không có user
+Lỗi ngoài biên; AccessDenied khi không phải owner
+Đúng
+11
+PASS
+TC_CNV_04
+Validate bắt đầu QA / generation
+Request null; thiếu type / inputData; type generation hay loại khác
+Lỗi RequestRequired; chỉ type generation hợp lệ
+Đúng
+13
+PASS
+TC_CNV_05
+Tạo hội thoại & phân quyền
+DOCUMENT_QA; các loại generation; thiếu quyền; generation không có tài liệu
+Cần CREATE + quyền tính năng tương ứng; thiếu quyền thì không lưu; không tài liệu thì vẫn generate
+Đúng
+8
+PASS
+TC_CNV_06
+Đổi tên, xoá mềm, khôi phục
+Owner / không phải owner; hội thoại không active; đang xoá / đang active
+Cập nhật title; AccessDenied; NotFound; xoá mềm giữ message; restore đúng dòng cũ; restore khi chưa xoá → lỗi
+Đúng
+6
+PASS
+TC_CNV_07
+Xoá vĩnh viễn
+Owner; không có generated content; không phải owner
+Xoá bảng con trước bảng cha; bỏ qua deleteAll nếu không có; người khác thì không xoá gì
+Đúng
+3
+PASS
+TC_CNV_08
+Đính kèm / gỡ tài liệu
+Một phần đã đính kèm; version thiếu; không đọc được; gỡ đã / chưa đính kèm
+Chỉ lưu link mới; VersionNotFound; AccessDenied; gỡ link; chưa đính kèm → lỗi
+Đúng
+5
+PASS
+TC_CNV_09
+Chi tiết & danh sách
+Detail QA; list có / không status; detail generation (email, không có run)
+Trả tài liệu + message mới nhất; mặc định ACTIVE; bỏ qua tài liệu với email; GenerationNotFound
+Đúng
+5
+PASS
+TC_CNV_10
+API tạo / sửa / xoá (Postgres thật)
+Start QA hợp lệ / tài liệu không đọc được; start generation email; rename; xoá mềm, restore, xoá vĩnh viễn (owner / người khác)
+Tạo hội thoại + trả lời; 403 không tạo gì; đổi title trong DB; xoá vĩnh viễn xoá mọi dòng con nhưng giữ usage log
+Đúng
+10
+PASS
+TC_CNV_11
+API tài liệu & danh sách (Postgres thật)
+Attach own / đã attach / không đọc được; remove; detail QA vượt limit; list lẫn dữ liệu; thiếu quyền / chưa đăng nhập; detail generation nhiều run
+Một link duy nhất; 204 chỉ xoá link; trả message mới nhất theo thứ tự; chỉ hội thoại active của mình; 403 / 401
+Đúng
+11
+PASS
+5.2.13. Bộ nhớ hội thoại (Memory)
+Bảng 5.13. Kết quả kiểm thử Bộ nhớ hội thoại (Memory)
+Test Case ID
+Chức năng
+Dữ liệu đầu vào
+Kết quả mong đợi
+Kết quả thực tế
+Số lượng test
+Status
+TC_MEM_01
+Validate lượt hội thoại
+Conversation null / thiếu id; assistant response blank; hợp lệ
+Lỗi NotFound / IdRequired / ContentRequired
+Đúng
+6
+PASS
+TC_MEM_02
+Ghép lượt & ngưỡng tóm tắt
+Pending null / có sẵn; chuỗi null; dưới / đúng / vượt ngưỡng
+Tạo context mới hoặc nối bản đã trim; đếm ký tự coi null là rỗng; từ ngưỡng trở lên thì cần tóm tắt
+Đúng
+8
+PASS
+TC_MEM_03
+Dựng context
+Rỗng; đủ summary + pending; chỉ pending; chuỗi blank
+Summary trước recent turns; blank → "none"
+Đúng
+7
+PASS
+TC_MEM_04
+Đọc memory (service)
+Chưa có memory; có memory; id không hợp lệ
+Context rỗng / dựng từ cả hai phần; id sai thì không query
+Đúng
+3
+PASS
+TC_MEM_05
+Ghi lượt & nén memory
+Chưa có memory; đã có; dưới / đạt ngưỡng; nén lỗi; summary blank; turn không hợp lệ
+Tạo / nối; dưới ngưỡng không gọi LLM; đạt ngưỡng thì nén; nén lỗi / blank vẫn giữ memory và lưu; turn sai không chạm repo
+Đúng
+7
+PASS
+5.2.14. Chat: gửi tin nhắn, nhận diện ý định, handler
+Bảng 5.14. Kết quả kiểm thử Chat: gửi tin nhắn, nhận diện ý định, handler
+Test Case ID
+Chức năng
+Dữ liệu đầu vào
+Kết quả mong đợi
+Kết quả thực tế
+Số lượng test
+Status
+TC_MSG_01
+Validate conversation & loại chat
+conversationId null / có giá trị; DOCUMENT_QA; các type khác
+Lỗi ConversationIdRequired; chỉ loại chat hợp lệ, còn lại NotChat
+Đúng
+10
+PASS
+TC_MSG_02
+Validate nội dung tin nhắn
+Request null; content blank; đúng 10.000 / > 10.000 ký tự
+Lỗi RequestRequired / ContentRequired; biên 10.000 hợp lệ; vượt → ContentTooLong
+Đúng
+9
+PASS
+TC_MSG_03
+Validate messageId
+null / có giá trị
+Lỗi MessageIdRequired / hợp lệ
+Đúng
+2
+PASS
+TC_MSG_04
+Định tuyến theo intent
+DOCUMENT_QA, SUMMARY, GENERAL_CHAT, CONVERSATION_SUMMARY
+QA viết lại câu hỏi trước khi trả lời; summary lưu thành message assistant; general chat không dùng tài liệu; tóm tắt hội thoại dùng memory
+Đúng
+4
+PASS
+TC_MSG_05
+Thiếu quyền theo intent
+Từng intent thiếu quyền tương ứng
+Ném lỗi, không gọi AI
+Đúng
+4
+PASS
+TC_MSG_06
+Trường hợp biên khi gửi
+AI không trả lời; hội thoại không phải chat; đang gọi AI
+Không append memory; lỗi trước khi lưu message; mở usage context theo hội thoại
+Đúng
+3
+PASS
+TC_MSG_07
+Lấy tin nhắn & evidence
+Có / không beforeId; chunkId trùng; không có nguồn; message ngoài hội thoại
+Lấy mới nhất / cũ hơn; mỗi chunk load 1 lần; không có nguồn thì bỏ qua query chunk; MessageNotFound
+Đúng
+5
+PASS
+TC_MSG_08
+API chat (Postgres thật)
+Gửi general chat; thiếu quyền AI chat; content blank; hội thoại người khác; getMessages có beforeId; evidence
+Lưu 2 message + cập nhật memory + ghi usage log; thiếu quyền thì 403 và rollback; 400; trả message cũ hơn đúng thứ tự; evidence có chunk + tên tài liệu; message của hội thoại khác → 404
+Đúng
+9
+PASS
+TC_INT_01
+Phân loại intent
+LLM trả intent; LLM lỗi; message blank
+Trả intent đó; lỗi → GENERAL_CHAT; blank thì ném lỗi, không gọi LLM
+Đúng
+3
+PASS
+TC_HDL_01
+Handler general chat
+Message hợp lệ / blank
+Trả câu trả lời của LLM; blank thì ném lỗi, không gọi LLM
+Đúng
+2
+PASS
+TC_HDL_02
+Handler tóm tắt tài liệu
+Có / không tài liệu đính kèm
+Trả bản tóm tắt; không tài liệu → SourceDocumentsRequired
+Đúng
+2
+PASS
+TC_HDL_03
+Handler tóm tắt hội thoại
+Message hợp lệ / blank
+Truyền memory cho LLM; blank thì không đọc memory
+Đúng
+2
+PASS
+5.2.15. LLM & Prompt
+Bảng 5.15. Kết quả kiểm thử LLM & Prompt
+Test Case ID
+Chức năng
+Dữ liệu đầu vào
+Kết quả mong đợi
+Kết quả thực tế
+Số lượng test
+Status
+TC_LLM_01
+Gọi LLM & dịch lỗi
+LLM ok; vượt giới hạn input token; lỗi request khác; lỗi bất ngờ
+Trả kết quả; InputTooLarge; GenerationFailed
+Đúng
+4
+PASS
+TC_PRM_01
+Prompt email
+Đủ field; thiếu field tuỳ chọn; 5 tone; tiếng Việt
+Điền đủ field; dùng giá trị mặc định; thêm chỉ dẫn tone; thêm chỉ dẫn dấu tiếng Việt
+Đúng
+8
+PASS
+TC_PRM_02
+Prompt báo cáo
+Audience executive; không có ngày; chỉ có fromDate; context null; length long
+Thêm chỉ dẫn executive; "chưa chỉ định kỳ"; toDate là dấu "…"; thông báo không có nguồn; yêu cầu 8 mục
+Đúng
+6
+PASS
+TC_PRM_03
+Prompt tóm tắt & form
+includeActionItems true / false / null; style viết thường; form có / không field
+Yes / No; style không phân biệt hoa thường; điền purpose + fields; không có field thì dùng chỉ dẫn suy luận
+Đúng
+6
+PASS
+TC_PRM_04
+Trích đoạn tài liệu
+Không có chunk (null / rỗng); nhiều chunk
+Thông báo không có đoạn phù hợp; nối chunk bằng dấu phân cách
+Đúng
+3
+PASS
+5.2.16. Sinh nội dung (Generation)
+Bảng 5.16. Kết quả kiểm thử Sinh nội dung (Generation)
+Test Case ID
+Chức năng
+Dữ liệu đầu vào
+Kết quả mong đợi
+Kết quả thực tế
+Số lượng test
+Status
+TC_GEN_01
+Handler nhận đúng loại
+8 loại generation × 4 handler
+Mỗi handler chỉ supports đúng loại của nó
+Đúng
+32
+PASS
+TC_GEN_02
+Handler email
+Input hợp lệ; purpose dài; purpose blank
+Dựng context; cắt title ở 120 ký tự; PurposeRequired
+Đúng
+5
+PASS
+TC_GEN_03
+Handler form
+Input hợp lệ; thiếu purpose
+Dựng context form; PurposeRequired
+Đúng
+2
+PASS
+TC_GEN_04
+Handler báo cáo
+Input hợp lệ; thiếu title; không có tài liệu nguồn
+Dựng prompt từ tài liệu; TitleRequired trước khi load tài liệu; SourceDocumentsRequired
+Đúng
+3
+PASS
+TC_GEN_05
+Handler tóm tắt
+Input hợp lệ; thiếu style; không có tài liệu nguồn
+Title chứa style; StyleRequired; SourceDocumentsRequired
+Đúng
+3
+PASS
+TC_GEN_06
+Validate nội dung đã sinh
+id null / ≤ 0; request null; title / content blank; title 500 ký tự (có khoảng trắng hai đầu) / > 500
+Lỗi IdRequired / IdInvalid / TitleRequired / BodyRequired / TitleTooLong; biên 500 hợp lệ
+Đúng
+19
+PASS
+TC_GEN_07
+Validate trigger & generationId
+Request null; thiếu inputData; id null / ≤ 0
+Lỗi InputDataRequired / GenerationIdRequired / Invalid
+Đúng
+7
+PASS
+TC_GEN_08
+Parse input & title
+JSON hợp lệ; field lạ; sai kiểu; nguồn blank; title ngắn / dài
+Map đúng; bỏ qua field lạ; InputDataInvalid; SourceDocumentsRequired; trim, cắt khi vượt độ dài
+Đúng
+9
+PASS
+TC_GEN_09
+Service nội dung đã sinh
+Có quyền / không; owner / không phải owner; không tồn tại; cập nhật; request sai
+Danh sách của mình; PermissionDenied; AccessDenied; NotFound; trim + cập nhật; request sai thì không load
+Đúng
+7
+PASS
+TC_GEN_10
+Chạy generation
+LLM ok; LLM lỗi; lưu content lỗi; handler từ chối; thiếu handler / hội thoại / quyền
+Lưu + COMPLETED; FAILED + RunFailed; đánh dấu FAILED; không tạo generation; HandlerNotFound; ConversationNotFound; không load hội thoại khi thiếu quyền
+Đúng
+7
+PASS
+TC_GEN_11
+Chi tiết generation
+Không phải owner; báo cáo; không tồn tại
+AccessDenied; kèm tài liệu đính kèm; GenerationNotFound
+Đúng
+3
+PASS
+TC_GEN_12
+API generation (Postgres thật)
+Email; report có / không tài liệu; thiếu quyền; hội thoại người khác; LLM lỗi; xem chi tiết
+Lưu content + COMPLETED; text tài liệu vào prompt; 400; 403; 500 không lưu content nhưng giữ run FAILED; chi tiết owner / người khác (403)
+Đúng
+9
+PASS
+TC_GEN_13
+API nội dung đã sinh (Postgres thật)
+List own / lọc theo type; thiếu quyền / chưa đăng nhập; get by id (owner / 404 / người khác); update hợp lệ / title blank
+Chỉ nội dung của mình; 403 / 401; 404 / 403; lưu bản đã trim; 400 và giữ nội dung cũ
+Đúng
+9
+PASS
+5.2.17. Hỏi đáp tài liệu (QA) & Tìm kiếm
+Bảng 5.17. Kết quả kiểm thử Hỏi đáp tài liệu (QA) & Tìm kiếm
+Test Case ID
+Chức năng
+Dữ liệu đầu vào
+Kết quả mong đợi
+Kết quả thực tế
+Số lượng test
+Status
+TC_QA_01
+Trả lời từ tài liệu
+Tài liệu bị thu hồi quyền; LLM trả sources; không có nguồn phù hợp; tài liệu đính kèm bị xoá; LLM lỗi
+Loại version bị thu hồi khỏi truy xuất; lưu từng source kèm chunk + score; vẫn lưu câu trả lời không có source; lỗi trước khi gọi LLM; trả null, không lưu gì
+Đúng
+5
+PASS
+TC_QA_02
+Viết lại câu hỏi
+Conversation null; nội dung không hợp lệ; model trả câu hỏi; trả có ngoặc kép; chỉ có ngoặc kép; LLM lỗi
+NotFound; không gọi LLM; trả câu đã viết lại; bỏ ngoặc kép; chỉ ngoặc kép thì trả câu gốc; lỗi thì trả câu gốc
+Đúng
+6
+PASS
+TC_QA_03
+Lọc kết quả tìm kiếm
+Hit của tài liệu không hợp lệ / version cũ / không có quyền
+Chỉ trả hit của version hiện tại và đọc được
+Đúng
+1
+PASS
+5.2.18. Tổng hợp kết quả kiểm thử
+Bảng 5.18. Tổng hợp kết quả kiểm thử theo nhóm chức năng
+Mục
+Nhóm chức năng
+Số test case
+Số lượng test
+Test case PASS
+Test case FAIL
+5.2.1
+Upload & quản lý tài liệu
+27
+95
+27
+0
+5.2.2
+Phân quyền (ABAC/RBAC)
+6
+41
+6
+0
+5.2.3
+Mapping DTO (gộp toàn bộ)
+2
+16
+2
+0
+5.2.4
+Repository / DB (PostgreSQL thật)
+9
+54
+9
+0
+5.2.5
+Workflow E2E (PostgreSQL + MinIO + Qdrant)
+3
+9
+3
+0
+5.2.6
+Storage MinIO
+4
+19
+4
+0
+5.2.7
+Xử lý tài liệu (extraction / chunking / orchestration)
+8
+98
+8
+0
+5.2.8
+Embedding & Vector store
+7
+58
+7
+0
+5.2.9
+Tìm kiếm ngữ nghĩa
+5
+28
+5
+0
+5.2.10
+Admin
+4
+27
+4
+0
+5.2.11
+AI Usage (thống kê sử dụng AI)
+8
+60
+8
+0
+5.2.12
+Hội thoại AI (Conversation)
+11
+93
+11
+0
+5.2.13
+Bộ nhớ hội thoại (Memory)
+5
+31
+5
+0
+5.2.14
+Chat: gửi tin nhắn, nhận diện ý định, handler
+12
+55
+12
+0
+5.2.15
+LLM & Prompt
+5
+27
+5
+0
+5.2.16
+Sinh nội dung (Generation)
+13
+115
+13
+0
+5.2.17
+Hỏi đáp tài liệu (QA) & Tìm kiếm
+3
+12
+3
+0
+Tổng cộng
+132
+838
+132
+0
+Báo cáo TTTN Đại học	            CHƯƠNG 5: KIỂM THỬ VÀ ĐÁNH GIÁ HỆ THỐNG
+KẾT LUẬN, KIẾN NGHỊ
+Kết quả đạt được
+Xác thực và quản trị người dung:
+· Hoàn thiện đăng nhập/đăng xuất với access token và refresh token qua httpOnly cookie.
+· Phân quyền theo 4 role: ADMIN, MANAGER, EMPLOYEE, SUPERVISOR.
+· Admin có thể quản lý user, role, department và permission.
+Quản lý tài liệu và thư mục:
+· Hỗ trợ upload nhiều file, versioning, đổi tên, di chuyển, xoá mềm và khôi phục tài liệu.
+· Quản lý thư mục theo cấu trúc cây, hỗ trợ tạo, đổi tên, di chuyển, xoá và khôi phục.
+· Hỗ trợ kiểm tra trùng tên và xoá vĩnh viễn trong khu vực quản trị.
+Các tính năng AI:
+· AI Chat với phân loại và định tuyến theo intent.
+· Document QA theo mô hình RAG, sử dụng Embedding, Qdrant và LLM.
+· Hỗ trợ Summary, Write Report, Write Email.
+· Hỗ trợ Semantic Search.
+· Theo dõi AI usage theo user/department và có dashboard quản trị.
+Xử lý tài liệu cho AI:
+· Chunking có hỗ trợ nhận diện heading và breadcrumb.
+· Excel được xử lý riêng, giữ lại table header trong các chunk để bảo toàn ngữ nghĩa.
+· Giao diện:
+· Các chức năng chính đã kết nối với API thực tế.
+· Có skeleton loading cho một số khu vực của hệ thống.
+Hạn chế hiện tại
+· Department và phân quyền: Chức năng đã được triển khai nhưng cơ chế phân quyền theo department vẫn đang trong quá trình hoàn thiện.
+· Xử lý hình ảnh: Hiện chủ yếu xử lý nội dung văn bản, chưa khai thác hình ảnh trong tài liệu.
+· Summary và Write Report: Hiện đưa toàn bộ nội dung tài liệu vào một prompt, chưa tối ưu cho tài liệu dài.
+· Upload folder: Chưa hỗ trợ upload trực tiếp một hoặc nhiều thư mục.
+· Document Preview: Chưa hỗ trợ xem trước tài liệu trực tiếp trên hệ thống.
+· API Key: API key hiện vẫn được cấu hình cố định, chưa cho Admin quản lý trực tiếp.
+· Loading: Skeleton loading chưa được áp dụng đồng bộ cho toàn bộ hệ thống.
+Hướng phát triển
+· Hỗ trợ upload một hoặc nhiều folder.
+· Bổ sung tính năng preview document trực tiếp trên hệ thống.
+· Mở rộng skeleton loading và cải thiện trải nghiệm loading trên toàn bộ giao diện.
+· Tối ưu Summary và Write Report bằng cách chia nhỏ và xử lý tài liệu theo từng phần.
+· Hỗ trợ đọc và phân tích hình ảnh trong PDF/DOCX.
+· Cải thiện chunking và nhận diện heading đối với tài liệu không có cấu trúc heading chuẩn.
+· Cho phép Admin quản lý và thay đổi API key trực tiếp trên hệ thống.
+· Hoàn thiện cơ chế Department và phân quyền theo phòng ban.
+· Nâng cao khả năng chịu tải: áp dụng caching, xử lý bất đồng bộ các tác vụ nặng, tối ưu database và cho phép scale ngang các thành phần khi số lượng người dùng tăng.
+Báo cáo TTTN Đại học	            KẾT LUẬN, KIẾN NGHỊ
+TÀI LIỆU THAM KHẢO
+[1] LangChain4j, “RAG (Retrieval-Augmented Generation),” LangChain4j Documentation. https://docs.langchain4j.dev/tutorials/rag/
+[2] Google AI for Developers, “Gemini API – Models,” Google Gemini API Documentation. https://ai.google.dev/gemini-api/docs/models/
+[3] Google AI for Developers, “Embeddings,” Gemini API Documentation. https://ai.google.dev/gemini-api/docs/text-generation/
+[4] Qdrant, “Similarity Search,” Qdrant Documentation. https://qdrant.tech/documentation/search/
+[5] Qdrant, “Text Search – Semantic Search,” Qdrant Documentation. https://qdrant.tech/documentation/search/text-search/
+[6] Qdrant, “Vectors,” Qdrant Documentation.
+https://qdrant.tech/documentation/manage-data/vectors/
+image2.png
+image3.png
+image4.png
+image5.png
+image6.png
+image7.png
+image8.png
+image9.png
+image10.png
+image11.png
+image12.png
+image13.png
+image14.png
+image15.png
+image16.png
+image17.png
+image18.png
+image19.png
+image20.png
+image21.png
+image22.png
+image23.png
+image24.png
+image25.png
+image26.png
+image27.png
+image28.png
+image29.png
+image30.png
+image31.png
+image32.png
+image33.png
+image34.png
+image35.png
+image36.png
+image37.png
+image38.png
+image39.png
+image40.png
+image41.png
+image42.png
+image1.png
+

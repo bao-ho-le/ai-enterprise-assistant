@@ -1,0 +1,10 @@
+{
+  "_comment": "Đơn giá dùng để ƯỚC TÍNH chi phí API (USD / 1 triệu token). Để null = chưa cấu hình -> báo cáo ghi 'không tính'. Điền giá từ https://ai.google.dev/gemini-api/docs/pricing tại ngày chạy và ghi ngày vào 'as_of'. Khi chạy bằng gói Free Tier, chi phí thực tế là 0; số này chỉ để ước tính chi phí nếu dùng gói trả phí. Token embedding là số ước lượng (ký tự/4) do ứng dụng tính.",
+  "source": "not configured",
+  "as_of": null,
+  "currency": "USD",
+  "models": {
+    "gemini-3.1-flash-lite": {"usd_per_1m_input_tokens": null, "usd_per_1m_output_tokens": null},
+    "gemini-embedding-001": {"usd_per_1m_input_tokens": null, "usd_per_1m_output_tokens": 0}
+  }
+}

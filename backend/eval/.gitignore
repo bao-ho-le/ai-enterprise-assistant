@@ -1,0 +1,5 @@
+# Cache của LLM-as-a-Judge / RAGAS (tạo lại được, có thể lớn)
+results/.cache/
+# Môi trường Python
+python/.venv/
+python/**/__pycache__/
