@@ -25,9 +25,9 @@ import com.enterprise.aiassistant.backend.eval.support.EvalUsageRecorder;
 import com.enterprise.aiassistant.backend.eval.support.StageTimingPostProcessor;
 import org.springframework.beans.factory.config.BeanPostProcessor;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
 // Spring context tối thiểu cho module đánh giá: chỉ nạp các bean AI THẬT của ứng dụng (Gemini chat +
@@ -41,7 +41,7 @@ import org.springframework.context.annotation.Import;
 //     trong dataset, cùng định dạng ConversationMemoryHelper của ứng dụng.
 // StageTimingPostProcessor bọc ChatModel/EmbeddingModel/EmbeddingStore bằng proxy chỉ đo thời gian rồi
 // chuyển nguyên lời gọi cho bean thật.
-@Configuration
+@TestConfiguration
 @EnableConfigurationProperties({QdrantProperties.class, GeminiProperties.class})
 @Import({
         GeminiConfig.class,

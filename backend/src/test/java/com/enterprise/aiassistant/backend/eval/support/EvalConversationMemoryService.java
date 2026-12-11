@@ -3,7 +3,6 @@ package com.enterprise.aiassistant.backend.eval.support;
 import com.enterprise.aiassistant.backend.ai.chat.conversation.entity.AIConversation;
 import com.enterprise.aiassistant.backend.ai.chat.memory.helper.ConversationMemoryHelper;
 import com.enterprise.aiassistant.backend.ai.chat.memory.service.ConversationMemoryService;
-import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Map;
@@ -12,7 +11,6 @@ import java.util.concurrent.ConcurrentHashMap;
 // Memory hội thoại cho đánh giá Question Rewriting: dựng từ các lượt (user, assistant) trong dataset bằng
 // chính ConversationMemoryHelper của ứng dụng (appendTurn + buildContext), nên chuỗi đưa vào prompt
 // question-rewrite.txt có cùng định dạng với lúc chạy thật (khi lịch sử chưa vượt ngưỡng nén memory).
-@Component
 public class EvalConversationMemoryService implements ConversationMemoryService {
 
     private final ConversationMemoryHelper memoryHelper;

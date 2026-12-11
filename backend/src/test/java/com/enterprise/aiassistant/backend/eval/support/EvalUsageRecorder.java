@@ -8,7 +8,6 @@ import com.enterprise.aiassistant.backend.ai.analytics.usage.dto.response.AIUsag
 import com.enterprise.aiassistant.backend.ai.analytics.usage.service.AIUsageLogService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.stereotype.Component;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -17,7 +16,6 @@ import java.util.Map;
 // Nhận các bản ghi usage do AIUsageListener (thật) phát ra sau mỗi lượt gọi Gemini và gắn vào test case
 // đang chạy (CaseCapture), thay vì ghi bảng ai_usage_logs. Số token lấy đúng từ response của Gemini;
 // riêng embedding, AIUsageListener tự ước lượng ~4 ký tự/token vì GoogleAiEmbeddingModel không trả usage.
-@Component
 public class EvalUsageRecorder implements AIUsageLogService {
 
     @Override
