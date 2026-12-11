@@ -2,6 +2,7 @@ package com.enterprise.aiassistant.backend.support;
 
 import com.enterprise.aiassistant.backend.ai.infrastructure.vectorstore.config.QdrantProperties;
 import com.enterprise.aiassistant.backend.ai.infrastructure.vectorstore.manager.QdrantCollectionManager;
+import com.enterprise.aiassistant.backend.folder.service.FolderService;
 import com.google.common.util.concurrent.Futures;
 import io.qdrant.client.QdrantClient;
 import org.junit.jupiter.api.BeforeAll;
@@ -52,6 +53,9 @@ public abstract class AbstractFullStackIT {
     @Autowired
     protected QdrantCollectionManager qdrantCollectionManager;
 
+    @Autowired
+    private FolderService folderService;
+
     @DynamicPropertySource
     static void infrastructureProperties(DynamicPropertyRegistry registry) {
 
@@ -77,7 +81,7 @@ public abstract class AbstractFullStackIT {
 
     /**
      * Removes document-related rows and empties the test vector collection so each test is
-     * independent. Users, departments and the root folder created at startup are kept.
+     * independent. Users and departments are kept.
      */
     @BeforeEach
     void resetDocumentState() {
@@ -105,6 +109,11 @@ public abstract class AbstractFullStackIT {
         }
 
         qdrantCollectionManager.initialize();
+
+        // The JPA-slice ITs share this PostgreSQL container and recreate the schema on startup
+        // (create-drop), wiping the root folder made once when this context started. Uploads
+        // need it, so restore it before every test (no-op when it already exists).
+        folderService.initializeRootFolderIfNotExists();
     }
 
     private Long countInFlightVersions() {
