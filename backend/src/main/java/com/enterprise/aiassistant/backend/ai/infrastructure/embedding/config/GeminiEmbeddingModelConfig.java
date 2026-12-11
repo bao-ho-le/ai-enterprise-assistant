@@ -23,6 +23,7 @@ public class GeminiEmbeddingModelConfig {
         return GoogleAiEmbeddingModel.builder()
                 .apiKey(properties.getApiKey())
                 .modelName(properties.getEmbeddingModel())
+                .maxRetries(properties.getEmbeddingMaxRetries())
                 .listeners(List.of(aiUsageListener))
                 .build();
     }

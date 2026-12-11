@@ -29,6 +29,11 @@ public class GeminiConfig {
     @Value("${gemini.llm-model.log-requests:false}")
     private boolean logRequests;
 
+    // Số lần thư viện tự thử lại khi gọi lỗi; mặc định 2 như thư viện. Profile "perf" đặt 0 để lỗi
+    // (kể cả 429 do rate limit) hiện ra thành lỗi đếm được thay vì lẫn vào độ trễ.
+    @Value("${gemini.llm-model.max-retries:2}")
+    private int maxRetries;
+
     @Bean
     public ChatModel geminiChatModel(AIUsageListener aiUsageListener) {
 
@@ -36,6 +41,7 @@ public class GeminiConfig {
                 .apiKey(apiKey)
                 .modelName(modelName)
                 .logRequestsAndResponses(logRequests)
+                .maxRetries(maxRetries)
                 // AI Service trả enum (classifyIntent) thì gửi kèm JSON schema để Gemini chỉ trả giá trị
                 // hợp lệ; method trả String và các lời gọi ChatModel trực tiếp không bị ảnh hưởng.
                 .supportedCapabilities(Capability.RESPONSE_FORMAT_JSON_SCHEMA)
