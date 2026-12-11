@@ -1,0 +1,8 @@
+[
+  { "type": "DOCUMENT_QA", "text": "Thay bằng câu hỏi số 1 có câu trả lời trong tài liệu đã index" },
+  { "type": "GENERAL_CHAT", "text": "Xin chào, bạn có thể giúp tôi những việc gì?" },
+  { "type": "GENERATION", "purpose": "Thông báo lịch họp giao ban tuần tới cho phòng kỹ thuật" },
+  { "type": "DOCUMENT_QA", "text": "Thay bằng câu hỏi số 2 có câu trả lời trong tài liệu đã index" },
+  { "type": "GENERAL_CHAT", "text": "Giải thích ngắn gọn khái niệm điện toán đám mây là gì?" },
+  { "type": "GENERATION", "purpose": "Đề nghị phòng nhân sự cấp thêm 2 laptop cho nhân viên mới" }
+]

@@ -37,6 +37,13 @@ build/
 /backend/src/main/resources/application.properties
 # Config cho integration test chỉ chứa giá trị giả, được phép đưa lên Git
 !src/test/resources/application-test.properties
+# Profile đo hiệu năng không chứa bí mật, được phép đưa lên Git
+!src/main/resources/application-perf.properties
+!src/main/resources/application-perf-fake.properties
+### Perf ###
+logs/
+perf/results/
+perf/embedding-cache.json
 ### Postman ###
 .postman/
 postman/
